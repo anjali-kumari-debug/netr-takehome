@@ -140,3 +140,93 @@ if __name__ == "__main__":
             print(city, kw, "sponsored", trend("sponsored", keyword=kw, city=city))
     print("overall organic", trend("organic"))
     print("P001@S04", [stock_consensus("P001", "S04", d) for d in days()])
+
+
+# ---------------- findings (CONTRACT §3, independent re-implementation) ----------------
+T, MIN_BEFORE, MIN_AFTER, OOS_DAYS = 0.10, 3, 3, 3
+T_BY_METRIC = {"organic": 0.10, "sponsored": 0.20}  # sponsored has 2 slots/cell -> coarser, noisier
+
+
+def change_point(series, threshold=T, min_before=MIN_BEFORE, min_after=MIN_AFTER):
+    """series: [(day, value|None)] -> (day, baseline, now) or None."""
+    pts = [(d, v) for d, v in series if v is not None]
+    for i in range(min_before, len(pts) - min_after + 1):
+        base = mean(v for _, v in pts[:i])
+        diffs = [v - base for _, v in pts[i:]]
+        if all(x > threshold for x in diffs) or all(x < -threshold for x in diffs):
+            return pts[i][0], base, mean(v for _, v in pts[i:])
+    return None
+
+
+def brands():
+    return list(mock().BRANDS)
+
+
+def cities():
+    return sorted({v["city"] for v in stores().values()})
+
+
+def competitor_shifts(own="Peakfuel"):
+    out = []
+    for b in brands():
+        if b == own:
+            continue
+        for kw in keywords():
+            for c in cities():
+                for metric in ("organic", "sponsored"):
+                    cp = change_point(daily(metric, b, keyword=kw, city=c), threshold=T_BY_METRIC[metric])
+                    if cp and cp[2] > cp[1]:
+                        out.append({"brand": b, "keyword": kw, "city": c, "metric": metric, "since": cp[0],
+                                    "baseline": cp[1], "now": cp[2], "delta_pp": (cp[2] - cp[1]) * 100})
+    return out
+
+
+def losses(own="Peakfuel"):
+    out = []
+    for kw, vol in keywords().items():
+        for c in cities():
+            cp = change_point(daily("organic", own, keyword=kw, city=c))
+            if cp and cp[2] < cp[1] and (cp[2] - cp[1]) * 100 <= -5:
+                d = (cp[2] - cp[1]) * 100
+                out.append({"keyword": kw, "city": c, "since": cp[0], "baseline": cp[1], "now": cp[2],
+                            "delta_pp": d, "impact": d / 100 * vol})
+    return sorted(out, key=lambda x: x["impact"])
+
+
+def stock_alerts(own="Peakfuel"):
+    m = mock()
+    out = []
+    pids = {p["product_id"]: p for p in m.PRODUCTS if p["brand"] == own}
+    for s in effective_stores():
+        for pid in pids:
+            known = [(d, st) for d in days() for st in [stock_consensus(pid, s, d)] if st != "unknown"]
+            if not known:
+                continue
+            tail = 0
+            for d, st in reversed(known):
+                if st == "oos":
+                    tail += 1
+                else:
+                    break
+            if tail < OOS_DAYS or known[-1][0] != days()[-1]:
+                continue
+            earlier = known[:-tail]
+            if len(earlier) < 3:
+                continue
+            rate = sum(st == "in_stock" for _, st in earlier) / len(earlier)
+            if rate >= 0.8:
+                out.append({"product_id": pid, "store_id": s, "oos_since": known[-tail][0], "days_oos": tail,
+                            "prior_in_stock_rate": rate})
+    return out
+
+
+def expected_findings():
+    return {"competitor_shifts": competitor_shifts(), "losses": losses(), "stock_alerts": stock_alerts(),
+            "aliases": aliases(), "latest_day": days()[-1],
+            "params": {"T_by_metric": T_BY_METRIC, "min_before": MIN_BEFORE, "min_after": MIN_AFTER, "oos_days": OOS_DAYS}}
+
+
+def dump(path=PART2 / "evals" / "expected_findings.json"):
+    import json
+    path.write_text(json.dumps(expected_findings(), indent=1, sort_keys=True))
+    return path

@@ -1,0 +1,403 @@
+{
+ "brand": "Peakfuel",
+ "latest_day": "2026-11-14",
+ "city": null,
+ "cities": [
+  "Bengaluru",
+  "Pune"
+ ],
+ "headline": {
+  "text": "Protein bar in Bengaluru: our first-screen organic share fell from 41% to 24% since Nov 11 as Brawn took both ad slots; our Chocolate Protein Bar is also out of stock at Whitefield and Jayanagar.",
+  "severity": "bad",
+  "facts": []
+ },
+ "kpis": {
+  "organic": {
+   "latest": 0.329008173757329,
+   "prior7": 0.35621036387867694,
+   "delta_pp": -2.7202190121347947,
+   "coverage_latest": 1.0,
+   "series": [
+    {
+     "day": "2026-11-01",
+     "value": 0.38651330040724385,
+     "coverage": 1.0
+    },
+    {
+     "day": "2026-11-02",
+     "value": 0.36619443722381084,
+     "coverage": 1.0
+    },
+    {
+     "day": "2026-11-03",
+     "value": 0.3676096814256418,
+     "coverage": 1.0
+    },
+    {
+     "day": "2026-11-04",
+     "value": 0.36374303208849623,
+     "coverage": 1.0
+    },
+    {
+     "day": "2026-11-05",
+     "value": 0.3796284261906826,
+     "coverage": 1.0
+    },
+    {
+     "day": "2026-11-06",
+     "value": 0.3594792478987957,
+     "coverage": 1.0
+    },
+    {
+     "day": "2026-11-07",
+     "value": 0.3647358692198829,
+     "coverage": 1.0
+    },
+    {
+     "day": "2026-11-08",
+     "value": 0.37561736417988034,
+     "coverage": 1.0
+    },
+    {
+     "day": "2026-11-09",
+     "value": 0.3633675591369901,
+     "coverage": 1.0
+    },
+    {
+     "day": "2026-11-10",
+     "value": 0.3578834878548942,
+     "coverage": 1.0
+    },
+    {
+     "day": "2026-11-11",
+     "value": 0.3477818213326403,
+     "coverage": 1.0
+    },
+    {
+     "day": "2026-11-12",
+     "value": 0.3440740259365164,
+     "coverage": 1.0
+    },
+    {
+     "day": "2026-11-13",
+     "value": 0.3400124194899345,
+     "coverage": 1.0
+    },
+    {
+     "day": "2026-11-14",
+     "value": 0.329008173757329,
+     "coverage": 1.0
+    }
+   ]
+  },
+  "sponsored": {
+   "latest": 0.06122736331340438,
+   "prior7": 0.07028977434488222,
+   "delta_pp": -0.906241103147784,
+   "coverage_latest": 1.0,
+   "series": [
+    {
+     "day": "2026-11-01",
+     "value": 0.0932436530629928,
+     "coverage": 1.0
+    },
+    {
+     "day": "2026-11-02",
+     "value": 0.07551338705484793,
+     "coverage": 1.0
+    },
+    {
+     "day": "2026-11-03",
+     "value": 0.07462524911186207,
+     "coverage": 1.0
+    },
+    {
+     "day": "2026-11-04",
+     "value": 0.05466380729572827,
+     "coverage": 1.0
+    },
+    {
+     "day": "2026-11-05",
+     "value": 0.06844077636253357,
+     "coverage": 1.0
+    },
+    {
+     "day": "2026-11-06",
+     "value": 0.10035958755740403,
+     "coverage": 1.0
+    },
+    {
+     "day": "2026-11-07",
+     "value": 0.08849969673338531,
+     "coverage": 1.0
+    },
+    {
+     "day": "2026-11-08",
+     "value": 0.05712243306472576,
+     "coverage": 1.0
+    },
+    {
+     "day": "2026-11-09",
+     "value": 0.03548219391733819,
+     "coverage": 1.0
+    },
+    {
+     "day": "2026-11-10",
+     "value": 0.08819643011870722,
+     "coverage": 1.0
+    },
+    {
+     "day": "2026-11-11",
+     "value": 0.04772116800970453,
+     "coverage": 1.0
+    },
+    {
+     "day": "2026-11-12",
+     "value": 0.09282124599254829,
+     "coverage": 1.0
+    },
+    {
+     "day": "2026-11-13",
+     "value": 0.08218525257776622,
+     "coverage": 1.0
+    },
+    {
+     "day": "2026-11-14",
+     "value": 0.06122736331340438,
+     "coverage": 1.0
+    }
+   ]
+  }
+ },
+ "losses": [
+  {
+   "baseline": 0.4083333333333333,
+   "city": "Bengaluru",
+   "delta_pp": -16.527777777777775,
+   "impact": -15205.555555555553,
+   "keyword": "protein bar",
+   "now": 0.24305555555555558,
+   "since": "2026-11-11",
+   "monthly_searches": 92000,
+   "causes": [
+    {
+     "type": "competitor",
+     "brand": "Brawn",
+     "since": "2026-11-11",
+     "text": "Brawn took both ad slots (sponsored share 20% \u2192 100%) since 2026-11-11"
+    },
+    {
+     "type": "stock",
+     "text": "Peakfuel Chocolate Protein Bar Small (P001) out of stock at Whitefield, Jayanagar since 2026-11-11"
+    }
+   ],
+   "stores": [
+    {
+     "store_id": "S01",
+     "store_name": "Koramangala",
+     "baseline": 0.44999999999999996,
+     "now": 0.24999999999999997,
+     "delta_pp": -20.0
+    },
+    {
+     "store_id": "S02",
+     "store_name": "HSR Layout",
+     "baseline": 0.4499999999999999,
+     "now": 0.24999999999999997,
+     "delta_pp": -19.999999999999993
+    },
+    {
+     "store_id": "S03",
+     "store_name": "Indiranagar",
+     "baseline": 0.3833333333333333,
+     "now": 0.25,
+     "delta_pp": -13.33333333333333
+    },
+    {
+     "store_id": "S04",
+     "store_name": "Whitefield",
+     "baseline": 0.3666666666666666,
+     "now": 0.24999999999999997,
+     "delta_pp": -11.66666666666666
+    },
+    {
+     "store_id": "S05",
+     "store_name": "Jayanagar",
+     "baseline": 0.3666666666666666,
+     "now": 0.25,
+     "delta_pp": -11.666666666666659
+    },
+    {
+     "store_id": "S06",
+     "store_name": "Hebbal",
+     "baseline": 0.43333333333333324,
+     "now": 0.20833333333333331,
+     "delta_pp": -22.499999999999993
+    }
+   ]
+  },
+  {
+   "baseline": 0.5166666666666667,
+   "city": "Bengaluru",
+   "delta_pp": -25.277777777777782,
+   "impact": -4044.4444444444453,
+   "keyword": "energy bar",
+   "now": 0.2638888888888889,
+   "since": "2026-11-11",
+   "monthly_searches": 16000,
+   "causes": [
+    {
+     "type": "competitor",
+     "brand": "Brawn",
+     "since": "2026-11-11",
+     "text": "Brawn took both ad slots (sponsored share 20% \u2192 100%) since 2026-11-11"
+    }
+   ],
+   "stores": [
+    {
+     "store_id": "S01",
+     "store_name": "Koramangala",
+     "baseline": 0.5666666666666667,
+     "now": 0.2916666666666667,
+     "delta_pp": -27.499999999999996
+    },
+    {
+     "store_id": "S02",
+     "store_name": "HSR Layout",
+     "baseline": 0.5333333333333333,
+     "now": 0.25,
+     "delta_pp": -28.333333333333332
+    },
+    {
+     "store_id": "S03",
+     "store_name": "Indiranagar",
+     "baseline": 0.5,
+     "now": 0.2916666666666667,
+     "delta_pp": -20.833333333333332
+    },
+    {
+     "store_id": "S04",
+     "store_name": "Whitefield",
+     "baseline": 0.5999999999999999,
+     "now": 0.20833333333333334,
+     "delta_pp": -39.16666666666665
+    },
+    {
+     "store_id": "S05",
+     "store_name": "Jayanagar",
+     "baseline": 0.44999999999999996,
+     "now": 0.25,
+     "delta_pp": -19.999999999999996
+    },
+    {
+     "store_id": "S06",
+     "store_name": "Hebbal",
+     "baseline": 0.44999999999999996,
+     "now": 0.2916666666666667,
+     "delta_pp": -15.833333333333327
+    }
+   ]
+  }
+ ],
+ "stock_alerts": [
+  {
+   "days_oos": 4,
+   "oos_since": "2026-11-11",
+   "prior_in_stock_rate": 1.0,
+   "product_id": "P001",
+   "store_id": "S04",
+   "title": "Peakfuel Chocolate Protein Bar Small",
+   "store_name": "Whitefield",
+   "city": "Bengaluru",
+   "keywords": [
+    "energy bar",
+    "protein bar"
+   ]
+  },
+  {
+   "days_oos": 4,
+   "oos_since": "2026-11-11",
+   "prior_in_stock_rate": 1.0,
+   "product_id": "P001",
+   "store_id": "S05",
+   "title": "Peakfuel Chocolate Protein Bar Small",
+   "store_name": "Jayanagar",
+   "city": "Bengaluru",
+   "keywords": [
+    "energy bar",
+    "protein bar"
+   ]
+  }
+ ],
+ "competitors": [
+  {
+   "baseline": 0.2,
+   "brand": "Brawn",
+   "city": "Bengaluru",
+   "delta_pp": 80.0,
+   "keyword": "protein bar",
+   "metric": "sponsored",
+   "now": 1.0,
+   "since": "2026-11-11"
+  },
+  {
+   "baseline": 0.14722222222222223,
+   "brand": "Brawn",
+   "city": "Bengaluru",
+   "delta_pp": 19.305555555555557,
+   "keyword": "energy bar",
+   "metric": "organic",
+   "now": 0.3402777777777778,
+   "since": "2026-11-11"
+  },
+  {
+   "baseline": 0.1916666666666667,
+   "brand": "Brawn",
+   "city": "Bengaluru",
+   "delta_pp": 80.83333333333333,
+   "keyword": "energy bar",
+   "metric": "sponsored",
+   "now": 1.0,
+   "since": "2026-11-11"
+  }
+ ],
+ "coverage": {
+  "trusted": true,
+  "summary": "Latest day fully measured. Nov 9: positions 9+ missing at 5 Bengaluru stores (first screen complete). S07 duplicates S03 and is counted once.",
+  "latest_day": "2026-11-14",
+  "cells": {
+   "expected": 2016,
+   "effective_expected": 1848,
+   "complete": 1710,
+   "first_screen_only": 55,
+   "empty": 70,
+   "unmeasured": 0,
+   "suspect": 0
+  },
+  "aliases": [
+   {
+    "store_id": "S07",
+    "canonical_store_id": "S03",
+    "evidence": "identical first screen in 168/168 cells; same coordinates (12.9784, 77.6408)"
+   }
+  ],
+  "gaps": [
+   {
+    "kind": "depth",
+    "day": "2026-11-09",
+    "store_ids": [
+     "S01",
+     "S02",
+     "S04",
+     "S05",
+     "S06"
+    ],
+    "keywords": 11,
+    "text": "Positions 9+ not measured (HTTP 502 on pages 2\u20133); first screen complete."
+   }
+  ],
+  "notes": [
+   "matcha powder returns no results in Pune (measured, not a failure)."
+  ]
+ }
+}

@@ -1,5 +1,6 @@
 # CONTRACT (frozen interfaces; every module builds to this)
 
+Expected findings for the shipped seed (tests assert EQUALITY): `evals/expected_findings.json` (from `evals/oracle.py`).
 Schema: `netr/db.py` (frozen; ask the main thread to change it). Brand: `netr.db.BRAND` (env `NETR_BRAND`, default `Peakfuel`).
 **Never hardcode facts about the seed** (store ids, dates, brands other than BRAND, keywords). Everything is derived from data.
 
@@ -37,16 +38,21 @@ denominator, reported in coverage as "measured, no results". First screen = posi
 - **Latest day** = `max(day)` in `cell_status` with ≥1 measured cell. Never wall clock.
 - **Daily series**: one value per day (the aggregate restricted to that day).
 - **Trend**: `latest` = value on latest day; `prior7` = mean of the daily values over the 7 days before latest (skip None); `delta_pp`.
-- **Change point** for a daily series v_1..v_n (None skipped): earliest index d with ≥3 values before it such that for
-  every i ≥ d, |v_i − mean(v_<d)| > T (T = 0.10) with the same sign. Returns the day or None.
+- **Change point** for a daily series v_1..v_n (None skipped): earliest index d with ≥3 values before it (min_before=3) and ≥3 values
+  from d on (min_after=3) such that for every i ≥ d, v_i − mean(v_<d) > T (or every < −T). Returns the day or None.
+  **T by metric: organic 0.10, sponsored 0.20** (sponsored has only 2 slots per cell, so it is coarser/noisier).
+  `baseline` = mean(v_<d), `now` = mean(v_≥d), `delta_pp = (now − baseline)×100`.
 - **Competitor shifts**: for each (brand ≠ BRAND, keyword, city) and metric in {organic, sponsored}: run change point on the daily series;
   report if found and the shift is a GAIN for that brand; fields: baseline (mean before since), now (mean since..latest), delta_pp, since.
 - **Stock consensus** per (product_id, store_id, day) over v_rows observations: `oos` if every observation is in_stock=0; `in_stock` if any is 1;
-  `unknown` if no observation. **Stock alert** (BRAND SKUs only): consensus oos on the latest ≥2 consecutive known days ending at latest
-  day, and in_stock rate ≥ 0.8 over earlier known days (≥3 earlier known days).
-- **Losses**: for each (keyword, city) and (keyword, store): BRAND organic share. If a change point exists on that series and the shift is a
-  loss: `baseline` = mean before `since`, `now` = mean since..latest. Else baseline = prior7, now = latest, since = None. Keep delta_pp ≤ −5;
-  impact = delta × monthly_searches (city-level; store rows use weight w_c) — sorted most negative first. Causes (each independently, any may apply):
+  `unknown` if no observation. **Stock alert** (BRAND SKUs only, effective stores): consensus oos on the latest ≥3 consecutive known
+  days, the last of which is the latest day, and in_stock rate ≥ 0.8 over earlier known days (≥3 earlier known days). (3 not 2:
+  ~28 single-keyword SKUs × 11 stores × 0.08² would give ~2 false alerts a day at 2.)
+- **Losses** (city level): for each (keyword, city), the BRAND organic daily series must have a change point that is a LOSS (no
+  latest-vs-prior7 fallback: one store slot = 16.7pp, so un-sustained moves are noise). Keep delta_pp ≤ −5.
+  `impact = (delta_pp/100) × monthly_searches` (−16.5pp on 92k → −15,206). Sorted most negative first.
+  Each loss carries `stores`: per effective store in that city, {store_id, store_name, baseline, now, delta_pp} using the same `since`
+  (drill-down only, never listed as separate losses). Causes (each independently, any may apply):
   `competitor` (a competitor shift on that keyword+city gained organic or sponsored), `ads` (BRAND sponsored share latest < prior7 by ≥10pp),
   `stock` (a BRAND stock alert for a SKU that appears in that keyword's results at a store in that city).
 
@@ -92,7 +98,7 @@ def brief(conn, brand=None, city=None) -> dict          # /api/brief shape
               "series":[{"day":"2026-11-01","value":0.55,"coverage":1.0}]},
    "sponsored":{ "…same shape…" }},
  "losses":[{"keyword":"protein bar","city":"Bengaluru","store_id":null,"store_name":null,
-            "latest":0.22,"prior7":0.33,"baseline":0.41,"now":0.24,"since":"2026-11-11","delta_pp":-17.0,"monthly_searches":92000,"impact":-27600,
+            "latest":0.22,"prior7":0.33,"baseline":0.41,"now":0.24,"since":"2026-11-11","delta_pp":-17.0,"monthly_searches":92000,"impact":-15206,
             "causes":[{"type":"competitor","text":"Brawn took both ad slots since 2026-11-11","brand":"Brawn","since":"2026-11-11"},
                       {"type":"ads","text":"Our sponsored share fell 40pp → 0%"},
                       {"type":"stock","text":"P001 out of stock at Whitefield, Jayanagar since 2026-11-11"}]}],
@@ -110,7 +116,8 @@ def brief(conn, brand=None, city=None) -> dict          # /api/brief shape
  "gaps":[{"kind":"depth","day":"2026-11-09","store_ids":["S01"],"keywords":12,"text":"…"}],
  "notes":["…"]}
 ```
-`trusted` = no `suspect` cells on effective stores and first-screen coverage of latest day ≥ 0.95.
+`trusted` = (latest day only) no `suspect`/`unmeasured` cells on effective stores and first-screen coverage ≥ 0.95. Older problems
+are listed in `gaps`, they don't make today untrusted.
 `GET /api/series?metric=organic&keyword=&city=&store_id=&brand=` → `daily_series` list.
 `GET /api/serp?store_id=&keyword=&day=` → `{"cell": {...cell_status...}, "rows":[...]}`.
 `POST /api/ask {"question": str, "history": [{"role","content"}]?}` →

@@ -1,0 +1,83 @@
+{
+ "aliases": {
+  "S07": "S03"
+ },
+ "competitor_shifts": [
+  {
+   "baseline": 0.2,
+   "brand": "Brawn",
+   "city": "Bengaluru",
+   "delta_pp": 80.0,
+   "keyword": "protein bar",
+   "metric": "sponsored",
+   "now": 1.0,
+   "since": "2026-11-11"
+  },
+  {
+   "baseline": 0.14722222222222223,
+   "brand": "Brawn",
+   "city": "Bengaluru",
+   "delta_pp": 19.305555555555557,
+   "keyword": "energy bar",
+   "metric": "organic",
+   "now": 0.3402777777777778,
+   "since": "2026-11-11"
+  },
+  {
+   "baseline": 0.1916666666666667,
+   "brand": "Brawn",
+   "city": "Bengaluru",
+   "delta_pp": 80.83333333333333,
+   "keyword": "energy bar",
+   "metric": "sponsored",
+   "now": 1.0,
+   "since": "2026-11-11"
+  }
+ ],
+ "latest_day": "2026-11-14",
+ "losses": [
+  {
+   "baseline": 0.4083333333333333,
+   "city": "Bengaluru",
+   "delta_pp": -16.527777777777775,
+   "impact": -15205.555555555553,
+   "keyword": "protein bar",
+   "now": 0.24305555555555558,
+   "since": "2026-11-11"
+  },
+  {
+   "baseline": 0.5166666666666667,
+   "city": "Bengaluru",
+   "delta_pp": -25.277777777777782,
+   "impact": -4044.4444444444453,
+   "keyword": "energy bar",
+   "now": 0.2638888888888889,
+   "since": "2026-11-11"
+  }
+ ],
+ "params": {
+  "T_by_metric": {
+   "organic": 0.1,
+   "sponsored": 0.2
+  },
+  "min_after": 3,
+  "min_before": 3,
+  "oos_days": 3
+ },
+ "stock_alerts": [
+  {
+   "days_oos": 4,
+   "oos_since": "2026-11-11",
+   "prior_in_stock_rate": 1.0,
+   "product_id": "P001",
+   "store_id": "S04"
+  },
+  {
+   "days_oos": 4,
+   "oos_since": "2026-11-11",
+   "prior_in_stock_rate": 1.0,
+   "product_id": "P001",
+   "store_id": "S05"
+  }
+ ]
+}
