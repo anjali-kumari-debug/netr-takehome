@@ -1,0 +1,25 @@
+[project]
+name = "netr-shelf"
+version = "0.1.0"
+description = "Peakfuel morning brief: QuickShelf crawler, checks, page and ask-box"
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi>=0.110",
+  "uvicorn>=0.29",
+  "httpx>=0.27",
+  "anthropic>=0.40",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+  "live: needs the QuickShelf mock running / spawns it (slow)",
+  "llm: calls a real model",
+]
+
+[tool.setuptools]
+packages = ["netr", "netr.ask"]
