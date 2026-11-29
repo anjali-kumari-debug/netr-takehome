@@ -42,6 +42,8 @@ SLOW_TIMEOUT = 12.0               # escalated per-request timeout for attempts >
 BACKOFF_BASE = 0.5
 BACKOFF_CAP = 8.0
 CONN_PAUSE_CAP = 10.0
+DEFAULT_MAX_OUTAGE = 120.0        # stop if the server is unreachable continuously this long (env NETR_MAX_OUTAGE)
+EXIT_UNREACHABLE = 2
 PROGRESS_EVERY = 5.0
 
 
@@ -278,7 +280,7 @@ class Gate:
 # ----------------------------------------------------------------------------- crawler
 class Crawler:
     def __init__(self, conn, base_url, days, rps, concurrency, timeout, max_attempts,
-                 transport=None, log=log_line, rng=None, backoff_scale=1.0):
+                 transport=None, log=log_line, rng=None, backoff_scale=1.0, max_outage=None):
         self.conn, self.base_url = conn, base_url.rstrip("/")
         self.days, self.rps, self.concurrency = days, rps, concurrency
         self.timeout, self.max_attempts = timeout, max_attempts
@@ -286,6 +288,11 @@ class Crawler:
         self.rng = rng or random.Random()
         self.backoff_scale = backoff_scale   # tests shrink all retry/pause delays
         self.crashed: BaseException | None = None
+        self.max_outage = float(max_outage if max_outage is not None
+                                else os.environ.get("NETR_MAX_OUTAGE", DEFAULT_MAX_OUTAGE))
+        self.outage_since: float | None = None   # monotonic time of the first conn failure in the current outage
+        self.stop_reason: str | None = None
+        self.main_task: asyncio.Task | None = None
         self.gate = Gate(rps)
         self.stats = Counter()
         self.errors = Counter()          # every non-accepted attempt by error code
@@ -322,6 +329,23 @@ class Crawler:
             return "fatal", resp.status_code, body, f"http_{resp.status_code}", lat, None
         return "checked", resp.status_code, body, None, lat, None
 
+    def request_stop(self, reason: str) -> None:
+        """Stop promptly from anywhere (signal handler, worker): wakes the main task even mid-sleep."""
+        if self.stop_reason is None:
+            self.stop_reason = reason
+        if self.stop.is_set():
+            return                 # cancel at most once, so cleanup in run() is never interrupted
+        self.stop.set()
+        # Wake the main task if it is sleeping (gate pause, waiting on workers). Never cancel it from inside
+        # itself: it checks `stop` before its next request, and a self-cancel would fire during cleanup.
+        if (self.main_task is not None and not self.main_task.done()
+                and asyncio.current_task() is not self.main_task):
+            self.main_task.cancel()
+
+    def _reachable(self) -> None:
+        self.conn_fail_streak = 0
+        self.outage_since = None
+
     def _on_pause(self, kind, retry_after):
         if kind == "pause":
             self.stats["rate_limited_429"] += 1
@@ -329,6 +353,13 @@ class Crawler:
         else:
             self.conn_fail_streak += 1
             self.stats["conn_errors"] += 1
+            now = time.monotonic()
+            if self.outage_since is None:
+                self.outage_since = now
+            elif now - self.outage_since > self.max_outage:
+                self.log(f"server unreachable for {self.max_outage:g}s; progress saved, re-run to resume")
+                self.request_stop("server_unreachable")
+                return
             self.gate.pause(conn_pause(self.conn_fail_streak) * self.backoff_scale)
 
     async def fetch_list(self, client, path, key) -> list:
@@ -343,7 +374,7 @@ class Crawler:
                 self.errors[err] += 1
                 self._on_pause(kind, extra)
                 continue
-            self.conn_fail_streak = 0
+            self._reachable()
             if kind == "checked":
                 try:
                     data = json.loads(body)
@@ -386,7 +417,7 @@ class Crawler:
             self._on_pause(kind, extra)
             self.queue.put_nowait(t)          # retry right after the gate reopens; not an attempt
             return
-        self.conn_fail_streak = 0
+        self._reachable()
         data = None
         if kind == "checked":
             data, err = validate_page(st, body)
@@ -444,6 +475,7 @@ class Crawler:
     # -- main --------------------------------------------------------------------------------------
     async def run(self) -> dict:
         t0 = time.monotonic()
+        self.main_task = asyncio.current_task()
         conn = self.conn
         dbmod.init_db(conn)
         reset = reset_in_flight(conn)
@@ -459,6 +491,8 @@ class Crawler:
         prog = None
         limits = httpx.Limits(max_connections=self.concurrency + 4, max_keepalive_connections=self.concurrency + 4)
         try:
+            # progress starts before the list calls so an unreachable server is visible, not silent
+            prog = asyncio.create_task(self.progress(lambda: task_counts(conn, self.days), t0))
             async with httpx.AsyncClient(base_url=self.base_url, transport=self.transport, limits=limits,
                                          timeout=self.timeout) as client:
                 stores = await self.fetch_list(client, "/v1/stores", "stores")
@@ -496,13 +530,15 @@ class Crawler:
                 if self.outstanding == 0:
                     self.done_evt.set()
                 workers = [asyncio.create_task(self.worker(client)) for _ in range(max(1, self.concurrency))]
-                prog = asyncio.create_task(self.progress(lambda: task_counts(conn, self.days), t0))
                 stop_wait = asyncio.create_task(self.stop.wait())
                 done_wait = asyncio.create_task(self.done_evt.wait())
                 await asyncio.wait({stop_wait, done_wait}, return_when=asyncio.FIRST_COMPLETED)
                 stop_wait.cancel(); done_wait.cancel()
                 status = "finished" if self.done_evt.is_set() and not self.stop.is_set() else "interrupted"
-        except KeyboardInterrupt:
+        except (KeyboardInterrupt, asyncio.CancelledError):
+            # our own request_stop() cancels this task; anything else re-raises after cleanup
+            if self.stop_reason is None:
+                raise
             status = "interrupted"
         finally:
             for h in self.timers:
@@ -532,24 +568,27 @@ class Crawler:
             "gave_up_by_day": dict(Counter(g["day"] for g in gave_up_all)),
             "elapsed_s": round(time.monotonic() - t0, 1),
         }
+        if self.stop_reason:
+            summary["stop_reason"] = self.stop_reason
         if self.crashed is not None:
             summary["crash"] = repr(self.crashed)
         return summary
 
 
 async def crawl_async(db_path, base_url, days=None, rps=10.0, concurrency=8, timeout=4.0, max_attempts=6,
-                      transport=None, log=log_line, install_signals=False, backoff_scale=1.0) -> dict:
+                      transport=None, log=log_line, install_signals=False, backoff_scale=1.0,
+                      max_outage=None) -> dict:
     days = list(days) if days else default_days()
     conn = dbmod.connect(db_path)
     try:
         cr = Crawler(conn, base_url, days, rps, concurrency, timeout, max_attempts, transport=transport, log=log,
-                     backoff_scale=backoff_scale)
+                     backoff_scale=backoff_scale, max_outage=max_outage)
         if install_signals:
             loop = asyncio.get_running_loop()
 
             def _stop(signame):
                 log(f"received {signame}: stopping (in-flight requests are discarded; state is consistent)")
-                cr.stop.set()
+                cr.request_stop(signame)
             for sig in (signal.SIGINT, signal.SIGTERM):
                 try:
                     loop.add_signal_handler(sig, _stop, sig.name)
@@ -582,7 +621,9 @@ def main(argv=None) -> int:
     summary = crawl(a.db, a.base_url, days, a.rps, a.concurrency, a.timeout, a.max_attempts)
     print("summary: " + json.dumps(summary, indent=1))
     sys.stdout.flush()
-    return 0 if summary["status"] == "finished" else 130
+    if summary["status"] == "finished":
+        return 0
+    return EXIT_UNREACHABLE if summary.get("stop_reason") == "server_unreachable" else 130
 
 
 if __name__ == "__main__":

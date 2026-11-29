@@ -296,3 +296,75 @@ def test_gate_global_pause_blocks_all_and_rate_limits():
         await g.acquire()
         assert clock[0] == pytest.approx(2.2)
     asyncio.run(go())
+
+
+# ----------------------------------------------------------------------------- outage budget
+def test_outage_budget_stops_cleanly(tmp_path):
+    db = str(tmp_path / "o.db")
+
+    def down(req):
+        raise httpx.ConnectError("connection refused")
+
+    logs = []
+    s = asyncio.run(C.crawl_async(db, "http://fake", ["d1"], rps=1000, concurrency=2, timeout=1.0,
+                                  transport=httpx.MockTransport(down), log=logs.append,
+                                  backoff_scale=0.001, max_outage=0.05))
+    assert s["status"] == "interrupted" and s["stop_reason"] == "server_unreachable"
+    assert s["conn_errors"] >= 2
+    assert any("server unreachable for 0.05s; progress saved, re-run to resume" in l for l in logs)
+    c = dbmod.connect(db)
+    assert [tuple(r) for r in c.execute("SELECT status, finished_at IS NOT NULL FROM runs")] == [("interrupted", 1)]
+    c.close()
+
+
+def test_outage_resets_on_any_response(tmp_path):
+    """Intermittent refusals never add up to an outage as long as responses come through in between."""
+    db = str(tmp_path / "o.db")
+    n = Counter()
+    inner = Fake()
+
+    def flaky(req):
+        n["i"] += 1
+        if n["i"] % 2 == 0:
+            raise httpx.ConnectError("reset")
+        return inner(req)
+
+    s, _ = run(db, flaky, max_outage=0.0)     # 0s budget: only a 2nd CONSECUTIVE failure could trip it
+    assert s["status"] == "finished" and "stop_reason" not in s and s["conn_errors"] > 0
+
+
+def test_cli_exits_2_when_server_unreachable(tmp_path, monkeypatch, capsys):
+    import socket
+    with socket.socket() as sk:                 # a port nobody listens on
+        sk.bind(("127.0.0.1", 0))
+        port = sk.getsockname()[1]
+    monkeypatch.setenv("NETR_MAX_OUTAGE", "1")
+    rc = C.main(["--base-url", f"http://127.0.0.1:{port}", "--db", str(tmp_path / "cli.db"), "--days", "2026-11-01"])
+    out = capsys.readouterr().out
+    assert rc == C.EXIT_UNREACHABLE == 2
+    assert "server unreachable for 1s; progress saved, re-run to resume" in out
+
+
+def test_outage_mid_crawl_stops_and_resume_finishes(tmp_path):
+    db = str(tmp_path / "o.db")
+    inner = Fake()
+    n = Counter()
+
+    def dies(req):                     # lists + first 2 searches succeed, then the server goes away
+        if req.url.path == "/v1/search":
+            n["s"] += 1
+            if n["s"] > 2:
+                raise httpx.ConnectError("connection refused")
+        return inner(req)
+
+    s, logs = run(db, dies, max_outage=0.05)
+    assert s["status"] == "interrupted" and s["stop_reason"] == "server_unreachable"
+    c = dbmod.connect(db)
+    assert c.execute("SELECT COUNT(*) FROM tasks WHERE status='in_flight'").fetchone()[0] == 0
+    assert c.execute("SELECT COUNT(*) FROM tasks WHERE status='done'").fetchone()[0] >= 1
+    c.close()
+    s2, logs2 = run(db, Fake())        # server back: resume completes, same rows as a clean crawl
+    assert s2["status"] == "finished" and any(l.startswith("resuming:") for l in logs2)
+    clean = str(tmp_path / "clean.db")
+    run(clean, Fake())
+    assert rows_of(db) == rows_of(clean)
