@@ -1,6 +1,6 @@
 # Netr founding-engineer take-home
 
-- **Part 1:** Zepto search data. See [`part1_zepto/`](part1_zepto/) and its [half-page write-up](part1_zepto/HOWTO.md).
+- **Part 1:** Zepto search data. **Not complete:** Zepto sits behind an AWS WAF browser challenge, and I didn't bypass it. The status and reasons are in [`part1_zepto/HOWTO.md`](part1_zepto/HOWTO.md).
 - **Part 2:** the Peakfuel morning brief (crawler → storage → checks → page → ask-box). Lives in [`part2/`](part2/).
 - [`DISAGREEMENTS.md`](DISAGREEMENTS.md): where I overruled the AI. [`chat-logs/`](chat-logs/): the AI transcripts.
 
@@ -25,7 +25,7 @@ make check        # trust checks → prints what was / wasn't measured
 make serve        # http://127.0.0.1:8000
 ```
 
-**Ask-box model key.** By default it reads `ANTHROPIC_API_KEY`. The model is set by `NETR_MODEL` (default `claude-sonnet-5-5`). `LLM_PROVIDER=claude-cli` uses a logged-in local `claude` CLI instead; that is how I tested it locally. With no key set, the page still works and the ask-box says what to set.
+**Ask-box model key.** By default it reads `ANTHROPIC_API_KEY`. The model is set by `NETR_MODEL` (default `claude-sonnet-5-5`). `LLM_PROVIDER=claude-cli` uses a logged-in local `claude` CLI instead; that is how I tested it locally. With no key set, the page still works and the ask-box says what to set. If your account doesn't offer the default model, set `NETR_MODEL` to one it does; the error says so. If the API rejects an optional request feature (HTTP 400), the client falls back to the plain request shape.
 
 **Tests and proofs**
 
@@ -108,10 +108,13 @@ The model never sees raw tables. It calls **13 typed, read-only tools** (share, 
 **How we know its answers are right:**
 1. **`verify.py` checks every answer.** Every number in the answer must match a number in the tool results it was built from: units are respected, rounding tolerance is applied, and dates, ranks and ids are ignored. If anything is unmatched, the answer gets an **"Unverified numbers: …"** badge, and the agent gets one repair turn first.
 2. **"How I got this"** under each answer shows the exact tool calls and data.
-3. **`make eval`**: 30 golden questions whose answers are computed **independently** from the mock's ground truth (`evals/oracle.py` never imports the metrics code). They include traps: the duplicate store, the Nov 9 depth gap, the empty matcha search, "yesterday" meaning the latest day, prices and discounts, "since when", and four questions it must refuse (Zepto sales, revenue, forecasts, Blinkit). Latest run: see `evals/results.json`.
+3. **`make eval`**: 30 golden questions whose answers are computed **independently** from the mock's ground truth (`evals/oracle.py` never imports the metrics code). They include traps: the duplicate store, the Nov 9 depth gap, the empty matcha search, "yesterday" meaning the latest day, prices and discounts, "since when", and four questions it must refuse (Zepto sales, revenue, forecasts, Blinkit). Latest run: `evals/results.json`. The evals were run through the local Claude Code CLI (`LLM_PROVIDER=claude-cli`, Sonnet), because I had no API key. The `ANTHROPIC_API_KEY` path runs the same agent loop and is covered by a replay test of the Anthropic `tool_use` wire format, but I never sent it to the live API.
 4. **Tests** for every tool against oracle values, and a replay test of the exact Anthropic `tool_use` wire format.
 
 ---
+
+## A note on the test oracle
+The tests and evals compute ground truth from `quickshelf_mock.serp()`. To know which cells genuinely can't be fetched (the Nov 9 outage) and which store is a duplicate, `evals/oracle.py` and `tests/variant_mock.py` read the mock's hidden config. That happens **on the test side only**. Product code (`netr/`) never reads it, and the variant-seed tests prove the detection is generic.
 
 ## What I chose to leave out
 - **Auth, multi-tenant brands, scheduling.** It's one brand and one local DB. The brand is set by `NETR_BRAND`.
@@ -130,7 +133,7 @@ That's 24,000 searches per crawl, or about 72k page requests, **≈290k requests
 6. **Observability:** per-platform dashboards for requests, error mix, 429 rate, latency, and the depth of the queue of pages still to fetch. The raw log already has every field these need.
 
 ## Where I disagreed with the AI's code
-Summary (the full list with context is in [`DISAGREEMENTS.md`](DISAGREEMENTS.md)):
+These were caught in review during the build. Some I caught; some a second-opinion reviewer model caught in the first agent's output. Who caught what is in [`DISAGREEMENTS.md`](DISAGREEMENTS.md) and the chat logs.
 1. **A hard-coded change point.** The AI's first rule used Nov 1–10 as the baseline because it had read the mock's hidden config. Replaced with a generic change point.
 2. **Stock alerts.** The first rule would have raised about 2 false alerts a day and counted unseen SKUs as in stock. Replaced with consensus-based stock and 3-day alerts.
 3. **Losses.** The first rule would have listed noise. Replaced with losses that need a sustained change point.
@@ -139,7 +142,6 @@ Summary (the full list with context is in [`DISAGREEMENTS.md`](DISAGREEMENTS.md)
 6. **Unproven API features.** The ask-box turned on API features nobody had tested against the live API. It now falls back to a plain request on an HTTP 400.
 7. **CLI flags.** The `--bare` CLI flag broke auth. Replaced with `--safe-mode` plus isolation.
 8. **The research report.** It was about the wrong company entirely, so I discarded it.
-9. **Zepto's bot check.** I declined to defeat Zepto's WAF challenge in code (Part 1).
 
 ## Repo map
 ```

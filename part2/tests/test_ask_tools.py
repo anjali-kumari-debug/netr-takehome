@@ -31,6 +31,8 @@ def test_list_scope(ro):
     assert "S07" not in ids and "S03" in ids
     assert s["duplicate_stores"][0]["same_as"] == "S03"
     assert s["keywords"][0] == {"keyword": "protein bar", "monthly_searches": 92000}
+    assert s["store_counts"]["Bengaluru"] == {"distinct_stores": 6, "store_ids_listed": 7}
+    assert s["store_counts"]["Pune"]["distinct_stores"] == 5
 
 
 def test_bad_args_return_helpful_errors(ro):
