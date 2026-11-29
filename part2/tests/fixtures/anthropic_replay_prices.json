@@ -1,0 +1,43 @@
+{
+ "_comment": "Hand-written Anthropic Messages API responses (SDK BetaMessage shape). Turn 2 quotes a wrong number (70) so the agent's verify-and-repair turn runs; turn 3 is the corrected answer.",
+ "question": "What was our lowest protein bar price in Bengaluru on Nov 12, and how much are we discounting?",
+ "responses": [
+  {
+   "id": "msg_01ReplayPrice0001",
+   "type": "message",
+   "role": "assistant",
+   "model": "claude-sonnet-5-5",
+   "content": [
+    {"type": "thinking", "thinking": "", "signature": "EqQBCkYIBxgCKkBreplaySignaturePriceTurnOneAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="},
+    {"type": "tool_use", "id": "toolu_01ReplayPriceA", "name": "get_prices", "input": {"brand": "Peakfuel", "keyword": "protein bar", "city": "Bengaluru", "day": "2026-11-12"}}
+   ],
+   "stop_reason": "tool_use",
+   "stop_sequence": null,
+   "usage": {"input_tokens": 4222, "output_tokens": 70}
+  },
+  {
+   "id": "msg_01ReplayPrice0002",
+   "type": "message",
+   "role": "assistant",
+   "model": "claude-sonnet-5-5",
+   "content": [
+    {"type": "text", "text": "Our lowest protein bar price in Bengaluru on Nov 12 was ₹70, with an average discount of 3.1% off MRP."}
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {"input_tokens": 4650, "output_tokens": 40}
+  },
+  {
+   "id": "msg_01ReplayPrice0003",
+   "type": "message",
+   "role": "assistant",
+   "model": "claude-sonnet-5-5",
+   "content": [
+    {"type": "text", "text": "Our lowest protein bar price in Bengaluru on Nov 12 was **₹72** (highest ₹100, average ₹89.7). The average discount was **3.1%** off MRP, and the deepest was 15.3%."}
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {"input_tokens": 4720, "output_tokens": 48}
+  }
+ ]
+}
