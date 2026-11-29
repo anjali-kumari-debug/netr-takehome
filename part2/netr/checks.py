@@ -51,7 +51,7 @@ def _fmt_error(err) -> str:
 
 def _fmt_day(d: str) -> str:
     try:
-        return date.fromisoformat(d).strftime("%b %-d")
+        return (lambda _d: f"{_d:%b} {_d.day}")(date.fromisoformat(d))
     except (ValueError, TypeError):
         return str(d)
 
@@ -308,7 +308,7 @@ def coverage_report(conn) -> dict:
         if sid not in aliased:
             n_eff_city[s["city"]] += 1
     cells = [dict(r) for r in conn.execute(
-        "SELECT store_id, keyword, day, status, reason FROM cell_status ORDER BY day, store_id, keyword")]
+        "SELECT store_id, keyword, day, status, reason, measured_max_position FROM cell_status ORDER BY day, store_id, keyword")]
     latest = _latest_day(conn)
     counts = {k: 0 for k in ("complete", "first_screen_only", "empty", "unmeasured", "suspect")}
     eff = [c for c in cells if c["store_id"] not in aliased and c["store_id"] in stores]
@@ -343,7 +343,8 @@ def coverage_report(conn) -> dict:
         names = _join_names([stores[s]["name"] for s in sids])
         n_kw = len({c["keyword"] for c in cs})
         if status == "first_screen_only":
-            text = (f"Positions 9+ not measured at {names} on {_fmt_day(day)} for {n_kw} keyword"
+            from_pos = min(c["measured_max_position"] or 0 for c in cs) + 1
+            text = (f"Positions {from_pos}+ not measured at {names} on {_fmt_day(day)} for {n_kw} keyword"
                     f"{'s' if n_kw != 1 else ''} ({_depth_cause(conn, day, sids)}); first screen complete.")
         elif status == "unmeasured":
             text = (f"Not measured at all at {names} on {_fmt_day(day)} for {n_kw} keyword{'s' if n_kw != 1 else ''} "
@@ -351,8 +352,11 @@ def coverage_report(conn) -> dict:
         else:
             text = (f"Data looks wrong at {names} on {_fmt_day(day)} for {n_kw} keyword{'s' if n_kw != 1 else ''} "
                     f"(e.g. {cs[0]['reason']}); excluded from every number.")
-        gaps.append({"kind": kind_of[status], "day": day, "store_ids": sids, "keywords": n_kw,
-                     "cells": len(cs), "text": text})
+        gap = {"kind": kind_of[status], "day": day, "store_ids": sids, "keywords": n_kw,
+               "cells": len(cs), "text": text}
+        if status == "first_screen_only":
+            gap["from_position"] = from_pos
+        gaps.append(gap)
 
     # --- notes: legitimate empties and aliases
     notes = []
@@ -393,7 +397,7 @@ def coverage_report(conn) -> dict:
             if g["day"] == latest and not trusted:
                 continue
             city_set = sorted({stores[s]["city"] for s in g["store_ids"]})
-            what = {"depth": "positions 9+ missing", "unmeasured": "cells unmeasured",
+            what = {"depth": f"positions {g.get('from_position', '')}+ missing", "unmeasured": "cells unmeasured",
                     "suspect": "suspect cells excluded"}[g["kind"]]
             bits.append(f"{_fmt_day(g['day'])} {what} at {len(g['store_ids'])} {'/'.join(city_set)} "
                         f"store{'s' if len(g['store_ids']) != 1 else ''}"

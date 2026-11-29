@@ -304,7 +304,7 @@ def _pp(v):
 
 def _fmt_day(x):
     try:
-        return date.fromisoformat(x).strftime("%b %-d")
+        return (lambda _d: f"{_d:%b} {_d.day}")(date.fromisoformat(x))
     except (TypeError, ValueError):
         return str(x)
 
