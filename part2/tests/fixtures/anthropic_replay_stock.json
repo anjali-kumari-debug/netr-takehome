@@ -1,0 +1,33 @@
+{
+ "_comment": "Hand-written Anthropic Messages API responses (SDK BetaMessage shape) for a replay test. Thinking block text is empty as under the default display='omitted'; the signature is opaque and must be replayed verbatim.",
+ "question": "Is our chocolate protein bar out of stock at Whitefield?",
+ "responses": [
+  {
+   "id": "msg_01ReplayStock0001",
+   "type": "message",
+   "role": "assistant",
+   "model": "claude-sonnet-5-5",
+   "content": [
+    {"type": "thinking", "thinking": "", "signature": "EqQBCkYIBxgCKkBreplaySignatureStockTurnOneAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="},
+    {"type": "text", "text": "Checking stock at Whitefield."},
+    {"type": "tool_use", "id": "toolu_01ReplayStockA", "name": "get_stock", "input": {"store_id": "Whitefield", "product_id": "P001"}}
+   ],
+   "stop_reason": "tool_use",
+   "stop_sequence": null,
+   "usage": {"input_tokens": 4210, "output_tokens": 61}
+  },
+  {
+   "id": "msg_01ReplayStock0002",
+   "type": "message",
+   "role": "assistant",
+   "model": "claude-sonnet-5-5",
+   "content": [
+    {"type": "thinking", "thinking": "", "signature": "EqQBCkYIBxgCKkBreplaySignatureStockTurnTwoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="},
+    {"type": "text", "text": "**Yes.** Peakfuel Chocolate Protein Bar Small (P001) is **out of stock at Whitefield (S04)** on Nov 14, the latest day, in both searches where it appears (protein bar, energy bar)."}
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {"input_tokens": 4630, "output_tokens": 52}
+  }
+ ]
+}
