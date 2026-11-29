@@ -182,3 +182,33 @@ def test_live_claude_cli(fixture_db):
     out = agent.answer("Is our chocolate protein bar out of stock anywhere today? Use get_stock.", None, conn,
                        provider=ClaudeCliProvider())
     assert out["error"] is None and out["tool_calls"]
+
+
+def test_anthropic_degrades_to_plain_request_on_400():
+    from netr.ask.llm import AnthropicProvider
+
+    class E400(Exception):
+        status_code = 400
+
+    calls = []
+
+    class Msgs:
+        def create(self, **kw):
+            calls.append(kw)
+            if "output_config" in kw:
+                raise E400("unsupported")
+            class R:
+                stop_reason = "end_turn"; content = []; model = kw["model"]
+            return R()
+
+    class Client:
+        messages = Msgs()
+        class beta:
+            messages = Msgs()
+
+    p = AnthropicProvider(client=Client(), fallbacks="off")
+    out = p.complete("sys", [{"role": "user", "content": "hi"}], [{"name": "t", "description": "d", "input_schema": {"type": "object"}}])
+    assert out["stop"] == "end_turn"
+    assert len(calls) == 2 and "output_config" not in calls[1] and "strict" not in calls[1]["tools"][0]
+    p.complete("sys", [{"role": "user", "content": "hi"}], [])
+    assert len(calls) == 3  # stays plain after the first 400
