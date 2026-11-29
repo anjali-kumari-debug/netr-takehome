@@ -52,13 +52,13 @@ def score(item: dict, result: dict) -> dict:
     out: list[dict] = []
     nums = extract_numbers(text)
     for n in ch.get("numbers", []):
-        g = golden(n["expr"])
+        # any_of: several defensible readings of the question (e.g. "this week" = latest day vs 7-day mean)
+        gs = [golden(e) for e in (n.get("any_of") or [n["expr"]])]
+        gs = [abs(g) if n.get("abs") else g for g in gs if g is not None]
         unit = n.get("unit", "pct")
-        cands = [x["value"] for x in nums if unit == "any" or x["unit"] == unit or (unit == "plain")]
-        if n.get("abs") and g is not None:
-            g = abs(g)
-        ok = g is not None and any(abs(c - g) <= n.get("tol", 1.0) for c in cands)
-        out.append({"check": f"number {n.get('label', n['expr'])}", "golden": None if g is None else round(g, 2),
+        cands = [x["value"] for x in nums if unit == "plain" or x["unit"] == unit]
+        ok = any(abs(c - g) <= n.get("tol", 1.0) for g in gs for c in cands)
+        out.append({"check": f"number {n.get('label', n.get('expr'))}", "golden": [round(g, 2) for g in gs],
                     "found": cands, "pass": ok})
     for group in ch.get("mentions", []):
         out.append({"check": "mentions any of " + "|".join(group), "pass": any(_mention(text, a) for a in group)})

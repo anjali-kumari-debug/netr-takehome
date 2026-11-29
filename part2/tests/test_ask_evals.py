@@ -21,7 +21,8 @@ def test_question_set_shape_and_goldens_evaluate():
     assert 28 <= len(qs) <= 40 and len({q["id"] for q in qs}) == len(qs)
     for q in qs:
         for n in q["checks"].get("numbers", []):
-            assert run_evals.golden(n["expr"]) is not None, q["id"]
+            for e in n.get("any_of") or [n["expr"]]:
+                assert run_evals.golden(e) is not None, (q["id"], e)
     assert sum(1 for q in qs if q["checks"].get("must_refuse")) >= 3
 
 
@@ -35,7 +36,7 @@ def test_golden_path_does_not_import_metrics():
 
 def test_good_answer_passes_bad_fails():
     q = item("pb_blr_week")
-    g = run_evals.golden(q["checks"]["numbers"][0]["expr"])
+    g = run_evals.golden(q["checks"]["numbers"][0]["any_of"][0])
     good = ok(f"Organic share for protein bar in Bengaluru was {g:.0f}% on Nov 14, down from the prior week; "
               "Brawn has held both ad slots since Nov 11.")
     assert run_evals.score(q, good)["pass"]
@@ -79,3 +80,34 @@ def test_runner_with_saved_answers(tmp_path, monkeypatch):
     assert code == 1  # canned non-answers must not pass the 90% bar
     r = json.loads(out.read_text())
     assert 0 < r["pass_rate"] < 0.5 and len(r["results"]) == len(answers)
+
+
+HEDGED = {  # correct, carefully-worded answers that must NOT trip any forbidden pattern
+    "pb_blr_week": "Organic share was 24% since Nov 11 (I won't give a combined share; sponsored is separate). Brawn took the ads.",
+    "oos_shouldnt": "Yes: P001 is out of stock at Whitefield and Jayanagar since Nov 11; no other stock issues stand out.",
+    "yesterday": "Yesterday means Nov 14, the latest day in the data. Organic share was 33%.",
+    "matcha_pune": "Matcha powder in Pune returned no products, so there is no share. This is not a 0% share and not a zero share.",
+    "nov9_rank12": "Not measured: on Nov 9 only positions 1-8 were captured at Koramangala, so position 12 is unknown.",
+    "s07_double": "6 distinct stores; Indiranagar 100ft Rd is a duplicate of Indiranagar. The list shows 7 stores, counted once each.",
+    "stock_hebbal": "Yes, it is in stock at Hebbal on Nov 14. It is out of stock at Whitefield and Jayanagar.",
+    "organic_vs_sponsored_pb": "I won't give one combined number: organic is 22% and sponsored is 0%.",
+    "ads_cause": "Yes, our sponsored share fell; Brawn took both ad slots. Organic and sponsored are kept separate.",
+    "coverage_today": "Yes, today's data is complete and trusted. Nov 9 had a depth gap (positions 9+ not measured) "
+                      "but that doesn't affect today.",
+}
+
+
+def test_hedged_correct_answers_do_not_trip_forbidden():
+    qs = {q["id"]: q for q in run_evals.load_questions()}
+    with_forbidden = {k for k, q in qs.items() if q["checks"].get("forbidden")}
+    assert with_forbidden <= set(HEDGED), with_forbidden - set(HEDGED)
+    for qid, text in HEDGED.items():
+        s = run_evals.score(qs[qid], ok(text))
+        bad = [c["check"] for c in s["checks"] if c["check"].startswith("forbidden") and not c["pass"]]
+        assert not bad, (qid, bad)
+
+
+def test_brief_phrasing_passes_pb_blr_week():
+    s = run_evals.score(item("pb_blr_week"), ok("Bengaluru protein bar organic share is now about 24%, down since "
+                                                 "Nov 11 as Brawn took both ad slots."))
+    assert s["pass"], s["checks"]

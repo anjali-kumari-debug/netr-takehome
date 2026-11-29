@@ -69,8 +69,23 @@ def _history(history: list[dict] | None) -> list[dict]:
 
 
 def _dump(result: Any) -> str:
+    """Serialise a tool result for the model; if too big, halve its longest list until it fits
+    (always valid JSON) and mark it truncated."""
     s = json.dumps(result, default=str, ensure_ascii=False)
-    return s if len(s) <= MAX_RESULT_CHARS else s[:MAX_RESULT_CHARS] + ' ..."(truncated)"'
+    if len(s) <= MAX_RESULT_CHARS or not isinstance(result, dict):
+        return s if len(s) <= MAX_RESULT_CHARS else json.dumps({"error": "result too large", "truncated": True})
+    r = json.loads(s)
+    while len(s) > MAX_RESULT_CHARS:
+        lists = [(len(json.dumps(v, ensure_ascii=False)), d, k) for d in [r] + [v for v in r.values() if isinstance(v, dict)]
+                 for k, v in d.items() if isinstance(v, list) and len(v) > 1]
+        if not lists:
+            return json.dumps({"error": "result too large", "truncated": True})
+        _, d, k = max(lists, key=lambda t: t[0])
+        d[k] = d[k][: len(d[k]) // 2]
+        r["truncated"] = True
+        r["truncation_note"] = "list(s) shortened to fit; narrow the filter (store, product, day) for the rest"
+        s = json.dumps(r, ensure_ascii=False)
+    return s
 
 
 def _resp(answer, latest_day, calls, provider, model, error=None, v=None) -> dict:

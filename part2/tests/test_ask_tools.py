@@ -94,8 +94,33 @@ def test_stock_hero_oos(ro):
     assert r["rows"] and all(x["status"] == "oos" for x in r["rows"])
     assert r["rows"][0]["store_name"] == "Whitefield"
     hist = run(ro, "get_stock", store_id="S04", product_id="P001", day="all")
-    st = {x["day"]: x["status"] for x in hist["rows"]}
-    assert st["2026-11-10"] == "in_stock" and st["2026-11-11"] == "oos"
+    it = hist["items"][0]
+    assert it["status_on_latest_day"] == "oos" and it["current_status_since"] == "2026-11-11"
+    assert it["runs"][-2]["status"] == "in_stock" and it["runs"][-2]["to"] == "2026-11-10"
+
+
+def test_stock_history_all_stores_fits_and_parses(ro):
+    import json
+    from netr.ask.agent import MAX_RESULT_CHARS, _dump
+    r = run(ro, "get_stock", product_id="P001", day="all")
+    oos = {i["store_id"] for i in r["items"] if i["status_on_latest_day"] == "oos"}
+    assert oos == {"S04", "S05"} and r["items"][0]["store_id"] in oos
+    s = _dump(r)
+    assert len(s) <= MAX_RESULT_CHARS and json.loads(s)["items"]
+    broad = run(ro, "get_stock", day="all")
+    s = _dump(broad)
+    assert len(s) <= MAX_RESULT_CHARS
+    parsed = json.loads(s)
+    assert parsed["items"][0]["status_on_latest_day"] == "oos"
+
+
+def test_dump_trims_structurally():
+    import json
+    from netr.ask.agent import MAX_RESULT_CHARS, _dump
+    big = {"latest_day": "2026-11-14", "rows": [{"x": "y" * 100}] * 2000, "notes": ["n"]}
+    s = _dump(big)
+    d = json.loads(s)
+    assert len(s) <= MAX_RESULT_CHARS and d["truncated"] is True and 0 < len(d["rows"]) < 2000
 
 
 def test_stock_default_brand_and_cap(ro):

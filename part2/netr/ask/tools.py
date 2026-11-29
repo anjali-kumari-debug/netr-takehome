@@ -299,6 +299,34 @@ def get_stock_alerts(conn) -> dict:
                     "alerts": metrics.stock_alerts(conn)})
 
 
+def _stock_history(out_rows, ld, b, sid, product_id, summary, notes, broad) -> dict:
+    """day='all': compress each (product, store) history into runs of the same status, so
+    'since when' is read directly (the last run's `from`) and the result stays small."""
+    pairs: dict = {}
+    for x in out_rows:  # out_rows are ordered by day
+        key = (x["product_id"], x["store_id"])
+        e = pairs.setdefault(key, {k: x[k] for k in ("product_id", "title", "brand", "store_id", "store_name", "city")}
+                             | {"runs": []})
+        runs = e["runs"]
+        if runs and runs[-1]["status"] == x["status"]:
+            runs[-1]["to"] = x["day"]
+            runs[-1]["days_observed"] += 1
+        else:
+            runs.append({"status": x["status"], "from": x["day"], "to": x["day"], "days_observed": 1})
+    items = list(pairs.values())
+    for e in items:
+        e["status_on_latest_day"] = e["runs"][-1]["status"] if e["runs"][-1]["to"] == ld else "unknown"
+        e["current_status_since"] = e["runs"][-1]["from"] if e["runs"][-1]["to"] == ld else None
+    if broad:
+        items = [e for e in items if any(r["status"] == "oos" for r in e["runs"])]
+        notes.append("broad query: only product x store pairs with any out-of-stock day are listed")
+    items.sort(key=lambda e: (e["status_on_latest_day"] != "oos", e["store_id"], e["product_id"]))
+    notes.append("runs: consecutive observed days with the same status; days the product was not seen are skipped")
+    return {"latest_day": ld, "day": "all", "brand": b, "store_id": sid, "product_id": product_id,
+            "summary_product_store_days": summary, "items": items[:MAX_ROWS], "truncated": len(items) > MAX_ROWS,
+            "notes": notes}
+
+
 def get_stock(conn, store_id=None, day=None, product_id=None, brand=None) -> dict:
     """Stock consensus per (product, store, day) from trusted observations (v_rows).
     oos = every observation that day says out of stock; in_stock = any says in stock."""
@@ -323,6 +351,8 @@ def get_stock(conn, store_id=None, day=None, product_id=None, brand=None) -> dic
                  "keywords": sorted(r["kws"].split(","))} for r in rows]
     summary = {"in_stock": sum(1 for x in out_rows if x["status"] == "in_stock"),
                "oos": sum(1 for x in out_rows if x["status"] == "oos")}
+    if all_days:
+        return _stock_history(out_rows, ld, b, sid, product_id, summary, notes, broad=not product_id and not sid)
     oos_first = sorted(out_rows, key=lambda x: x["status"] != "oos")
     if not product_id and not sid:  # broad query: list only problems, keep the counts
         oos_first = [x for x in oos_first if x["status"] == "oos"]
