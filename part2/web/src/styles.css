@@ -208,3 +208,5 @@ table.mini { font-size: 0.85rem; max-width: 560px; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
 }
+
+.facts-wrap summary { cursor: pointer; color: var(--muted); font-size: 0.85rem; margin-top: 6px; }

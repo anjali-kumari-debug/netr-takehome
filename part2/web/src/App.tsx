@@ -119,11 +119,14 @@ function BriefView({ brief }: { brief: Brief }) {
         </p>
         <h1 id="headline-h">{fmtText(brief.headline?.text ?? "")}</h1>
         {brief.headline?.facts && brief.headline.facts.length > 0 && (
-          <ul className="facts">
-            {brief.headline.facts.map((f, i) => (
-              <li key={i}>{fmtText(f)}</li>
-            ))}
-          </ul>
+          <details className="facts-wrap">
+            <summary>Show the evidence ({brief.headline.facts.length} facts)</summary>
+            <ul className="facts">
+              {brief.headline.facts.map((f, i) => (
+                <li key={i}>{fmtText(f)}</li>
+              ))}
+            </ul>
+          </details>
         )}
       </section>
 
