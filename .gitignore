@@ -1,3 +1,4 @@
 .DS_Store
 part1_zepto/.session*
 part1_zepto/secrets*
+.claude/
