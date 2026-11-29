@@ -174,6 +174,9 @@ def list_scope(conn) -> dict:
         "latest_day": ld, "yesterday": ld, "this_week": _week(conn, ld),
         "days": {"first": days[0] if days else None, "last": days[-1] if days else None, "n": len(days)},
         "cities": sorted({v["city"] for v in stores.values()}),
+        "store_counts": {c: {"distinct_stores": sum(1 for k, v in stores.items() if v["city"] == c and k not in al),
+                             "store_ids_listed": sum(1 for v in stores.values() if v["city"] == c)}
+                         for c in sorted({v["city"] for v in stores.values()})},
         "stores": [{"store_id": k, "store_name": v["name"], "city": v["city"]}
                    for k, v in sorted(stores.items()) if k not in al],
         "duplicate_stores": [{"store_id": k, "store_name": stores[k]["name"], "same_as": c,
