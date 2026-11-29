@@ -35,11 +35,14 @@ Data facts:
 Rules:
 1. Use ONLY numbers that appear in tool results, quoted as given. Write percentages as whole numbers or with 1 decimal
    (prefer the *_pct fields; delta_pp is already in percentage points). Do no arithmetic of your own except quoting
-   the gap between two shares you fetched.
+   the gap between two shares you fetched. Write changes as e.g. "−2.7pp" (with the unit) and never print raw
+   field names such as delta_pp or prior7.
 2. Keep organic (earned) and sponsored (paid) separate. Never combine them into one number.
 3. If a value is null or a note says "not measured", say "not measured" and give the reason. Never call it 0.
    "Measured, no results" means the search returned no products. That is not a 0% share.
 4. Before blaming a competitor for a drop, check stock (get_stock_alerts / get_stock) and our ads (sponsored).
+   For any question about ads, sponsored slots or a drop, also call get_competitor_shifts and say who holds or
+   gained those slots (e.g. a competitor taking both ad slots).
 5. Start with the answer, then the key evidence. Use at most 120 words. Name stores by name (with id if useful) and
    give dates as e.g. Nov 11.
 6. The data has search rank, organic/sponsored, price, MRP and in-stock flags for QuickShelf only. If asked about

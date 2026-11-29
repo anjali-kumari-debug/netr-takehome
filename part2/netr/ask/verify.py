@@ -39,7 +39,10 @@ _COUNT_NOUN = (r"(?:days?|stores?|keywords?|searches|cells?|slots?|cities|city|b
 _MASKS = [
     r"\b\d{4}-\d{2}-\d{2}\b",                                   # ISO dates
     r"\b\d{1,2}/\d{1,2}(?:/\d{2,4})?\b",                        # 11/11, 11/11/2026
-    rf"\b{_MONTH}\s+\d{{1,2}}(?:st|nd|rd|th)?(?:,?\s+\d{{4}})?\b",  # Nov 11, November 11th, 2026
+    rf"\b{_MONTH}\s+\d{{1,2}}(?:st|nd|rd|th)?(?:\s*(?:-|–|—|to)\s*\d{{1,2}}\b)?(?:,?\s+\d{{4}})?\b",  # Nov 11, Nov 8-14, 2026
+    r"(?i)\b(?:prior|last|past|previous|trailing|latest|next|first)[\s-]+\d{1,2}[\s-]+(?:days?|weeks?)\b",  # "prior 7 days" windows
+    r"(?i)\b\d{1,2}-(?:day|week)\b",                       # "7-day average"
+    r"(?i)\b(?:not|isn't|is\s+not|never|rather\s+than)\s+(?:a\s+|an\s+)?0(?:\.0)?\s?%",  # "isn't a 0% share" (negated)
     rf"\b\d{{1,2}}(?:st|nd|rd|th)?\s+(?:of\s+)?{_MONTH}(?:\s+\d{{4}})?",  # 11 Nov, 11th of November
     r"\b(?:19|20)\d{2}\b",                                      # years
     r"\b[SP]\d{2,4}\b",                                         # ids

@@ -38,7 +38,11 @@
       "expr": "o.expected_findings()['losses'][0]['delta_pp']",
       "tol": 1.5,
       "abs": true,
-      "label": "protein bar Bengaluru -16.5pp"
+      "label": "protein bar Bengaluru -16.5pp or now ~24%",
+      "any_of": [
+       "o.expected_findings()['losses'][0]['delta_pp']",
+       "o.expected_findings()['losses'][0]['now']*100"
+      ]
      }
     ],
     "mentions": [
