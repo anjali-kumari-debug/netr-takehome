@@ -20,7 +20,7 @@ make demo         # starts the mock, crawls 14 days, runs checks, serves http://
 
 ```bash
 make mock         # QuickShelf on :8765
-make crawl        # ≈12 minutes for the full 14 days (rate-limited to ~10 req/s). Ctrl-C or kill -9 any time; re-run to resume.
+make crawl        # days default to the documented range 2026-11-01..14 (the API has no day listing; override with --days or NETR_DAYS). ≈12 minutes for the full 14 days (rate-limited to ~10 req/s). Ctrl-C or kill -9 any time; re-run to resume.
 make check        # trust checks → prints what was / wasn't measured
 make serve        # http://127.0.0.1:8000
 ```
@@ -31,7 +31,7 @@ make serve        # http://127.0.0.1:8000
 
 | Command | What it proves |
 |---|---|
-| `make test` | ~170 fast unit tests: crawler, checks, metrics (against an independent oracle), API, ask tools, the SQL sandbox, verify.py |
+| `make test` | 168 fast unit tests: crawler, checks, metrics (against an independent oracle), API, ask tools, the SQL sandbox, verify.py |
 | `make chaos` | crawls while killing the crawler with SIGKILL 3 times at random moments, then proves: every page equals the mock's ground truth, no completed page was fetched twice, and the only gave-ups are pages that can't be fetched |
 | `make test-live` | crawl + checks against the real mock, plus **variant seeds** (a moved store, a new duplicate store, a different outage day, a new empty search), detected with no code changes |
 | `make eval` | 30 golden questions to the ask-box, scored against answers computed independently from the mock |

@@ -28,7 +28,7 @@ serve:
 	NETR_DB=$(DB) $(PY) -m uvicorn netr.api:app --port $(API_PORT)
 
 test:
-	$(PY) -m pytest -m "not live and not llm"
+	$(PY) -m pytest -m "not live and not llm" -rs
 
 test-live:
 	$(PY) -m pytest -m "live and not llm" -rs

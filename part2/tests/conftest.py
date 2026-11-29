@@ -99,22 +99,15 @@ def health(base_url: str) -> dict:
 # ---------------------------------------------------------------- lazy product imports
 
 def _require(modname: str, attr: str):
-    try:
-        mod = importlib.import_module(modname)
-    except ImportError as e:
-        pytest.skip("%s not importable yet: %s" % (modname, e))
-    fn = getattr(mod, attr, None)
-    if fn is None:
-        pytest.skip("%s.%s not implemented yet" % (modname, attr))
+    # The product modules exist now: a missing/broken one must FAIL loudly, never hide as a skip.
+    mod = importlib.import_module(modname)
+    fn = getattr(mod, attr)
     return fn
 
 
 def run_crawl(db_path: str, base_url: str, days: list[str], **kw) -> dict:
     crawl = _require("netr.crawl", "crawl")
-    try:
-        return crawl(db_path, base_url, days=days, **kw)
-    except NotImplementedError:
-        pytest.skip("netr.crawl.crawl raises NotImplementedError")
+    return crawl(db_path, base_url, days=days, **kw)
 
 
 def run_checks(db_path: str) -> dict:
@@ -123,8 +116,6 @@ def run_checks(db_path: str) -> dict:
     conn = connect(db_path)
     try:
         return fn(conn)
-    except NotImplementedError:
-        pytest.skip("netr.checks.run_checks raises NotImplementedError")
     finally:
         conn.close()
 
