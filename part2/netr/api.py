@@ -164,6 +164,11 @@ def create_app(db_path: str | None = None, demo_brief: str | None = None,
             "tool_calls": [], "provider": os.environ.get("LLM_PROVIDER", "anthropic"),
             "model": os.environ.get("NETR_MODEL"), "error": None,
         }
+        if out["latest_day"] is None:
+            try:
+                out["latest_day"] = with_conn(metrics.latest_day)
+            except Exception:
+                pass
         history = [t.model_dump() for t in req.history]
         try:
             from netr.ask.agent import answer  # lazy: built by another module, may be absent

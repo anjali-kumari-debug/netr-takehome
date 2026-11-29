@@ -69,6 +69,16 @@ def test_metrics_not_implemented_is_503(monkeypatch, empty_db, dist):
     assert body["error"] == "data_not_ready" and "not implemented" in body["detail"]
 
 
+def test_coverage_not_implemented_is_503(monkeypatch, empty_db, dist):
+    from netr import checks
+
+    def boom(*a, **k):
+        raise NotImplementedError
+    monkeypatch.setattr(checks, "coverage_report", boom)
+    r = client(db_path=empty_db, web_dist=dist, demo_brief="").get("/api/coverage")
+    assert r.status_code == 503 and r.json()["error"] == "data_not_ready"
+
+
 def test_missing_db_is_503(tmp_path, dist):
     r = client(db_path=str(tmp_path / "nope.db"), web_dist=dist, demo_brief="").get("/api/brief")
     assert r.status_code == 503 and "not found" in r.json()["detail"]
