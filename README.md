@@ -6,6 +6,14 @@
 
 ---
 
+## Demo (60 seconds)
+
+[![Peakfuel morning brief demo: headline, losses with causes, trust panel and the ask-box answering from the data](docs/demo.gif)](docs/demo.mp4)
+
+The GIF plays inline. Click it for the full-quality MP4 ([`docs/demo.mp4`](docs/demo.mp4)). It was recorded against the real crawl (14 days, crawled with 3 forced kills), and the ask-box answers live on Claude Opus 5.5 via Amazon Bedrock.
+
+---
+
 ## Part 2: how to run it
 
 You need Python 3.10+ and `uv` (a plain-pip fallback is below). Node is **not** needed: the built page is committed in `web/dist`.
