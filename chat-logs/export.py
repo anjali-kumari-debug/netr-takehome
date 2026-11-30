@@ -1,14 +1,14 @@
 """Copy this project's Claude Code transcripts (main session + subagents) into chat-logs/ and render a
 readable Markdown version of each. Review before sending: transcripts can contain local paths.
 
-python chat-logs/export.py [~/.claude/projects/-Users-<you>-NETR]
+python chat-logs/export.py [~/.claude/projects/<project-dir>]
 """
 import json
 import shutil
 import sys
 from pathlib import Path
 
-SRC = Path(sys.argv[1]).expanduser() if len(sys.argv) > 1 else Path.home() / ".claude/projects/-Users-manishsoni-NETR"
+SRC = Path(sys.argv[1]).expanduser() if len(sys.argv) > 1 else next(Path.home().glob(".claude/projects/*NETR"))
 OUT = Path(__file__).resolve().parent
 
 

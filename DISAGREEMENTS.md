@@ -6,8 +6,6 @@ Each entry happened in the chat logs (`chat-logs/`). The **Caught by** column sa
 - **lead**: the orchestrating Claude session, checking its sub-agents' output;
 - **sub-agent**: a parallel coding agent checking the contract it was given.
 
-> **TODO (candidate):** confirm each row you stand behind, and add your own disagreements below before sending.
-
 | # | What the AI produced | What was wrong | What we did instead | Caught by |
 |---|---|---|---|---|
 | 1 | A "deep research report" written before the build. It assumed Netr was a vision-screening company (FastAPI, PyTorch, HIPAA, Grad-CAM). | It was the wrong domain entirely; the report admits it never opened the brief. | The brief is the source of truth. I kept only the report's general advice (phased build, tests count as "done"). | me + lead |
@@ -20,4 +18,3 @@ Each entry happened in the chat logs (`chat-logs/`). The **Caught by** column sa
 | 8 | `claude -p --bare` for the local eval provider. | It logged the CLI out ("Not logged in"). Without isolation, my personal global CLAUDE.md also leaked into the model's prompt. | `--safe-mode --strict-mcp-config --tools "" --no-session-persistence`, run from an empty temp directory. | sub-agent |
 | 9 | The sample brief I hand-wrote for the frontend had cell counts that didn't add up (1710 + 55 + 70 ≠ 1848), and it said Brawn went "20% → 100%" on energy bar when the baseline is 19%. | The numbers were written by hand, not computed. | The metrics agent tested against the oracle, not the sample, and flagged both. The sample is now used only for layout. | sub-agent |
 
-_Your own entries:_
