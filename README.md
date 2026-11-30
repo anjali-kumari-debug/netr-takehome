@@ -1,6 +1,6 @@
 # Netr founding-engineer take-home
 
-- **Part 1:** Zepto search data. **Not complete:** Zepto sits behind an AWS WAF browser challenge, and I didn't bypass it. The status and reasons are in [`part1_zepto/HOWTO.md`](part1_zepto/HOWTO.md).
+- **Part 1:** Zepto search data. I mapped the endpoints from the app's own traffic (location → store, then the paged search API) and saved a raw sample. **No CSV:** search calls carry a per-request signature plus WAF and session tokens, and I didn't defeat them. Details are in [`part1_zepto/HOWTO.md`](part1_zepto/HOWTO.md).
 - **Part 2:** the Peakfuel morning brief (crawler → storage → checks → page → ask-box). Lives in [`part2/`](part2/).
 - [`DISAGREEMENTS.md`](DISAGREEMENTS.md): where I overruled the AI. [`chat-logs/`](chat-logs/): the AI transcripts.
 

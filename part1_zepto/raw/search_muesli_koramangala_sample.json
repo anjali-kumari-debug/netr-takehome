@@ -1,0 +1,23 @@
+{
+  "note": "Trimmed sample of Zepto's own search response, captured by observing the web app's traffic in a logged-in browser session (Koramangala 5th Block). Session/intent ids replaced with placeholders; prices are in paise.",
+  "endpoint": "POST https://bff-gateway.zepto.com/user-search-service/api/v3/search",
+  "request_body": {"query": "muesli", "pageNumber": 0, "mode": "AUTOSUGGEST", "intentId": "<uuid>", "userSessionId": "<uuid>"},
+  "request_header_names": ["Accept", "Content-Type", "compatible_components", "X-WITHOUT-BEARER", "storeId", "store_id", "store_ids", "store_etas", "store_serviceability", "platform", "requestId", "request_id", "appVersion", "app_version", "auth_revamp_flow", "source", "deviceId", "device_id", "sessionId", "session_id", "auth_from_cookie", "marketplace_type", "tenant", "app_sub_platform", "x-widget-id", "x-timezone", "x-xsrf-token", "x-csrf-secret", "request-signature"],
+  "response_top_level": {
+    "totalProductCount": 287, "pageProductCount": 30, "currentPage": 0, "hasReachedEnd": false,
+    "layout_widgets": ["SEARCH_TITLE_WIDGET", "TOP_FILTERS", "PCA_SPONSORED_BRANDS", "SEARCHED_PRODUCTS_0", "SEARCHED_PRODUCTS_3", "ORTHOGONAL_CROSS_SELL_WIDGET", "SEARCHED_PRODUCTS_6", "SEARCHED_PRODUCTS_9", "SEARCHED_PRODUCTS_12", "PCA_SPONSORED_BRANDS_ADS_L2", "SEARCHED_PRODUCTS_15", "SEARCHED_PRODUCTS_18", "SEARCHED_PRODUCTS_21", "SEARCHED_PRODUCTS_24", "SEARCHED_PRODUCTS_27"]
+  },
+  "first_item": {
+    "position": 0, "index": 1,
+    "productResponse": {
+      "id": "39318052-534b-4ebb-9fd1-a3d668dc13f6",
+      "storeId": "796c71f3-568e-4d6d-8767-87285ad4f23a",
+      "mrp": 18500, "sellingPrice": 15700, "discountedSellingPrice": 15700, "discountPercent": 15, "discountAmount": 2800,
+      "availableQuantity": 1, "allocatedQuantity": 0, "stockoutThresholdQuantity": 0, "outOfStock": false,
+      "productType": "SELLABLESKU",
+      "meta": "{qrl_old_position, qrl_new_position, ads_deboosting_old_position, ads_deboosting_new_position, tags, ...}",
+      "product": {"brand": "Kellogg's", "name": "Kellogg's Muesli Fruit Nut & S… (truncated)"}
+    }
+  },
+  "location_call": "GET https://bff-gateway.zepto.com/lms/api/v2/get_page?latitude=12.9352156&longitude=77.6199608&page_type=HOME&version=v2&page_size=3&enforce_platform_type=DESKTOP"
+}
