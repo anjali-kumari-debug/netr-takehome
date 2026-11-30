@@ -1,6 +1,6 @@
 # Netr founding-engineer take-home
 
-- **Part 1:** Zepto search data. I mapped the endpoints from the app's own traffic (location → store, then the paged search API) and saved a raw sample. **No CSV:** search calls carry a per-request signature plus WAF and session tokens, and I didn't defeat them. Details are in [`part1_zepto/HOWTO.md`](part1_zepto/HOWTO.md).
+- **Part 1:** Zepto search data: [`part1_zepto/zepto_results.csv`](part1_zepto/zepto_results.csv) (900 rows: 3 localities x 10 keywords x top 30), code, raw responses, and the [half-page write-up](part1_zepto/HOWTO.md). The data is the app's own search API responses, recorded in a logged-in browser; I did not forge Zepto's request signature to call it from a script, and the write-up says so.
 - **Part 2:** the Peakfuel morning brief (crawler → storage → checks → page → ask-box). Lives in [`part2/`](part2/).
 - [`DISAGREEMENTS.md`](DISAGREEMENTS.md): where I overruled the AI. [`chat-logs/`](chat-logs/): the AI transcripts.
 
@@ -47,7 +47,7 @@ With no credentials, the page still works and the ask-box says what to set. If t
 
 | Command | What it proves |
 |---|---|
-| `make test` | 168 fast unit tests: crawler, checks, metrics (against an independent oracle), API, ask tools, the SQL sandbox, verify.py |
+| `make test` | 169 fast unit tests: crawler, checks, metrics (against an independent oracle), API, ask tools, the SQL sandbox, verify.py |
 | `make chaos` | crawls while killing the crawler with SIGKILL 3 times at random moments, then proves: every page equals the mock's ground truth, no completed page was fetched twice, and the only gave-ups are pages that can't be fetched |
 | `make test-live` | crawl + checks against the real mock, plus **variant seeds** (a moved store, a new duplicate store, a different outage day, a new empty search), detected with no code changes |
 | `make eval` | 30 golden questions to the ask-box, scored against answers computed independently from the mock |
