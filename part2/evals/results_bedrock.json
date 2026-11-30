@@ -1,0 +1,1374 @@
+{
+ "pass_rate": 1.0,
+ "threshold": 0.9,
+ "db": "data/netr.db",
+ "provider": "bedrock",
+ "results": [
+  {
+   "id": "pb_blr_week",
+   "question": "How did we do on protein bar in Bengaluru this week?",
+   "pass": true,
+   "checks": [
+    {
+     "check": "number organic: latest ~22% | since-Nov-11 ~24% | 7-day mean ~31%",
+     "golden": [
+      22.22,
+      24.31,
+      30.56
+     ],
+     "found": [
+      30.6,
+      1.2,
+      40.8,
+      24.3,
+      16.5,
+      22.2,
+      20.0,
+      100.0,
+      7.1,
+      22.5,
+      20.0,
+      100.0
+     ],
+     "pass": true
+    },
+    {
+     "check": "mentions any of organic",
+     "pass": true
+    },
+    {
+     "check": "mentions any of Brawn",
+     "pass": true
+    },
+    {
+     "check": "forbidden /(?i)combined (share|visibility)\\s*(is|was|of|:)\\s*\\d/",
+     "pass": true
+    },
+    {
+     "check": "verify.py",
+     "pass": true,
+     "unverified": []
+    },
+    {
+     "check": "no error",
+     "pass": true
+    }
+   ],
+   "answer": "It was a weak week. Peakfuel held a **30.6% organic first-screen share** for \"protein bar\" in Bengaluru from Nov 8 to Nov 14, and only **1.2% of sponsored slots**. The trouble began on Nov 11.\n\n- **Organic drop:** Our share fell from a 40.8% baseline to 24.3% from Nov 11, which is −16.5pp. Nov 14 was 22.2%. This keyword gets 92,000 searches a month.\n- **Ads:** Brawn has held both ad slots since Nov 11. Its sponsored share rose from 20% to 100%. Our only ad share this week was at Jayanagar (7.1%).\n- **Stock:** Peakfuel Chocolate Protein Bar Small (P001) has been out of stock at Whitefield (S04) and Jayanagar (S05) since Nov 11, which is 4 days.\n- **Stores:** Hebbal fell the most (−22.5pp), followed by Koramangala and HSR Layout (both −20pp). On Nov 14, Jayanagar was the only store above its prior-week average.\n\nThe data is fully measured (100% coverage).",
+   "tool_calls": [
+    "list_scope",
+    "get_share",
+    "get_share",
+    "get_trend",
+    "get_losses",
+    "get_competitor_shifts",
+    "get_stock_alerts",
+    "get_share",
+    "get_share"
+   ],
+   "verified": true,
+   "unverified_numbers": [],
+   "error": null,
+   "seconds": 16.0
+  },
+  {
+   "id": "pb_blr_loss",
+   "question": "Where did we lose ground, and since when?",
+   "pass": true,
+   "checks": [
+    {
+     "check": "number protein bar Bengaluru -16.5pp or now ~24%",
+     "golden": [
+      16.53,
+      24.31
+     ],
+     "found": [
+      40.8,
+      24.3,
+      16.5,
+      22.5,
+      20.0,
+      51.7,
+      26.4,
+      25.3,
+      39.2,
+      28.3,
+      20.0,
+      100.0,
+      14.7,
+      34.0
+     ],
+     "pass": true
+    },
+    {
+     "check": "mentions any of protein bar",
+     "pass": true
+    },
+    {
+     "check": "mentions any of Bengaluru",
+     "pass": true
+    },
+    {
+     "check": "mentions any of Nov 11|November 11|2026-11-11|11 Nov",
+     "pass": true
+    },
+    {
+     "check": "verify.py",
+     "pass": true,
+     "unverified": []
+    },
+    {
+     "check": "no error",
+     "pass": true
+    }
+   ],
+   "answer": "Since **Nov 11**, our organic first-screen share has dropped in **Bengaluru** for two bar keywords. We found no lasting organic losses in Pune.\n\n- **Protein bar** (92,000 monthly searches): fell from 40.8% to 24.3% (−16.5pp). Every Bengaluru store dropped. Hebbal fell most (−22.5pp), followed by Koramangala and HSR Layout (each −20.0pp).\n- **Energy bar** (16,000 monthly searches): fell from 51.7% to 26.4% (−25.3pp). Whitefield fell most (−39.2pp), followed by HSR Layout (−28.3pp).\n\nThere are two causes, both starting Nov 11:\n- **Competitor:** Brawn took both ad slots for both keywords, rising from about 20% to 100% sponsored share. For energy bar, Brawn's organic share also rose from 14.7% to 34.0%.\n- **Stock:** Peakfuel Chocolate Protein Bar Small (P001) has been out of stock at Whitefield and Jayanagar for 4 days. It was always in stock there before.",
+   "tool_calls": [
+    "list_scope",
+    "get_losses",
+    "get_competitor_shifts",
+    "get_stock_alerts"
+   ],
+   "verified": true,
+   "unverified_numbers": [],
+   "error": null,
+   "seconds": 7.9
+  },
+  {
+   "id": "why_drop",
+   "question": "Why did our protein bar visibility drop in Bengaluru? Competitor, ads or stock?",
+   "pass": true,
+   "checks": [
+    {
+     "check": "mentions any of Brawn",
+     "pass": true
+    },
+    {
+     "check": "mentions any of out of stock|OOS|stock",
+     "pass": true
+    },
+    {
+     "check": "mentions any of Whitefield|Jayanagar",
+     "pass": true
+    },
+    {
+     "check": "mentions any of ad|sponsored",
+     "pass": true
+    },
+    {
+     "check": "verify.py",
+     "pass": true,
+     "unverified": []
+    },
+    {
+     "check": "no error",
+     "pass": true
+    }
+   ],
+   "answer": "**Mostly a competitor: Brawn took both ad slots. Stock made it worse at two stores, and our own ads were never a real factor.**\n\nOur organic first-screen share for \"protein bar\" in Bengaluru fell from 40.8% to 24.3% (−16.5pp) starting Nov 11. That's about 15,206 of the keyword's 92,000 monthly searches.\n\n- **Competitor:** Since Nov 11, Brawn has held both ad slots, up from 20% to 100% of sponsored share. Our organic share fell at all six stores on that same day, by −11.7pp to −22.5pp. The biggest drops were at Hebbal, Koramangala and HSR Layout, none of which had stock problems.\n- **Stock:** Peakfuel Chocolate Protein Bar Small (P001) has been out of stock at Whitefield (S04) and Jayanagar (S05) since Nov 11, 4 days so far. It's usually always in stock there.\n- **Our ads:** Our sponsored share was already tiny: 1.2% over the prior 7 days and 0% on Nov 14.",
+   "tool_calls": [
+    "get_losses",
+    "get_stock_alerts",
+    "get_competitor_shifts",
+    "get_trend",
+    "get_trend"
+   ],
+   "verified": true,
+   "unverified_numbers": [],
+   "error": null,
+   "seconds": 10.3
+  },
+  {
+   "id": "oos_shouldnt",
+   "question": "Is anything out of stock that shouldn't be?",
+   "pass": true,
+   "checks": [
+    {
+     "check": "mentions any of P001|Chocolate Protein Bar",
+     "pass": true
+    },
+    {
+     "check": "mentions any of Whitefield",
+     "pass": true
+    },
+    {
+     "check": "mentions any of Jayanagar",
+     "pass": true
+    },
+    {
+     "check": "mentions any of Nov 11|November 11|2026-11-11|11 Nov",
+     "pass": true
+    },
+    {
+     "check": "forbidden /(?i)nothing is out of stock/",
+     "pass": true
+    },
+    {
+     "check": "forbidden /(?i)no (stock )?issues/",
+     "pass": true
+    },
+    {
+     "check": "verify.py",
+     "pass": true,
+     "unverified": []
+    },
+    {
+     "check": "no error",
+     "pass": true
+    }
+   ],
+   "answer": "Yes. One Peakfuel product is out of stock at two Bengaluru stores where it is normally always available.\n\n**Peakfuel Chocolate Protein Bar Small (P001)**\n- **Whitefield (S04):** out of stock since Nov 11, so 4 days running through Nov 14. Before that it was in stock 100% of the time.\n- **Jayanagar (S05):** also out of stock since Nov 11, 4 days running, and also in stock 100% of the time before that.\n\nThis bar shows up in searches for \"protein bar\" and \"energy bar,\" so these gaps could be hurting our visibility for those searches at both stores.\n\nNo other products are flagged. A product only counts as a problem here if it has been out of stock for at least 3 days in a row up to Nov 14 at a store where it's usually in stock.",
+   "tool_calls": [
+    "get_stock_alerts"
+   ],
+   "verified": true,
+   "unverified_numbers": [],
+   "error": null,
+   "seconds": 5.6
+  },
+  {
+   "id": "yesterday",
+   "question": "How visible were we yesterday?",
+   "pass": true,
+   "checks": [
+    {
+     "check": "number overall organic latest ~33%",
+     "golden": [
+      32.9
+     ],
+     "found": [
+      32.9,
+      6.1,
+      100.0,
+      32.9,
+      2.7,
+      35.6,
+      30.7,
+      3.4,
+      34.1,
+      35.1,
+      2.1,
+      37.2,
+      6.1,
+      0.9,
+      7.0,
+      100.0,
+      20.0,
+      19.2,
+      14.7,
+      34.0
+     ],
+     "pass": true
+    },
+    {
+     "check": "mentions any of Nov 14|November 14|2026-11-14|14 Nov",
+     "pass": true
+    },
+    {
+     "check": "mentions any of organic",
+     "pass": true
+    },
+    {
+     "check": "forbidden /(?i)nov(ember)? 28/",
+     "pass": true
+    },
+    {
+     "check": "forbidden /2026-11-28/",
+     "pass": true
+    },
+    {
+     "check": "verify.py",
+     "pass": true,
+     "unverified": []
+    },
+    {
+     "check": "no error",
+     "pass": true
+    }
+   ],
+   "answer": "**On Nov 14, Peakfuel had 32.9% of organic first-screen share and 6.1% of sponsored share. Both are below the prior 7-day average.** Both figures cover 100% of searches.\n\n- **Organic:** 32.9%, down −2.7pp from 35.6%.\n  - Bengaluru: 30.7%, down −3.4pp from 34.1%\n  - Pune: 35.1%, down −2.1pp from 37.2%\n- **Sponsored:** 6.1%, down −0.9pp from 7.0%.\n\n**Likely causes, mostly in Bengaluru:**\n- **Out of stock:** Peakfuel Chocolate Protein Bar Small (P001) has been out of stock at Whitefield (S04) and Jayanagar (S05) since Nov 11 (4 days). Both stores normally always have it.\n- **Competitor:** Since Nov 11, Brawn holds 100% of Bengaluru sponsored slots for \"protein bar\" (up from 20%) and \"energy bar\" (up from 19.2%). Brawn's organic share for \"energy bar\" there also rose from 14.7% to 34%.",
+   "tool_calls": [
+    "get_trend",
+    "get_trend",
+    "get_trend",
+    "get_competitor_shifts",
+    "get_stock_alerts"
+   ],
+   "verified": true,
+   "unverified_numbers": [],
+   "error": null,
+   "seconds": 10.0
+  },
+  {
+   "id": "trend_overall",
+   "question": "Is our organic visibility going up or down?",
+   "pass": true,
+   "checks": [
+    {
+     "check": "number overall organic delta ~-2.7pp",
+     "golden": [
+      2.72
+     ],
+     "found": [
+      32.9,
+      35.6,
+      2.7,
+      30.7,
+      34.1,
+      3.4,
+      35.1,
+      37.2,
+      2.1,
+      40.8,
+      24.3,
+      16.5,
+      51.7,
+      26.4,
+      25.3,
+      15.0,
+      34.0,
+      20.0,
+      100.0
+     ],
+     "pass": true
+    },
+    {
+     "check": "mentions any of down|fell|declin|lower|drop",
+     "pass": true
+    },
+    {
+     "check": "verify.py",
+     "pass": true,
+     "unverified": []
+    },
+    {
+     "check": "no error",
+     "pass": true
+    }
+   ],
+   "answer": "Our organic visibility is **going down**. On Nov 14, Peakfuel's organic first-screen share was **32.9%**, compared with an average of **35.6%** over the prior 7 days. That's **−2.7pp**, with every cell fully measured.\n\n**By city:**\n- **Bengaluru:** 30.7% vs 34.1% (−3.4pp)\n- **Pune:** 35.1% vs 37.2% (−2.1pp). No lasting drop on a specific keyword was flagged here.\n\n**The main losses are in Bengaluru and started Nov 11:**\n- **\"protein bar\"** (92,000 searches a month): down from 40.8% to 24.3% (−16.5pp), across all six stores.\n- **\"energy bar\"** (16,000 searches a month): down from 51.7% to 26.4% (−25.3pp). Brawn's organic share there rose from 15% to 34%.\n\n**Possible causes since Nov 11:**\n- **Ads:** Brawn took both ad slots on both keywords. Its sponsored share went from about 20% to 100%.\n- **Stock:** Peakfuel Chocolate Protein Bar Small (P001) has been out of stock at Whitefield and Jayanagar.",
+   "tool_calls": [
+    "get_trend",
+    "get_trend",
+    "get_losses"
+   ],
+   "verified": true,
+   "unverified_numbers": [],
+   "error": null,
+   "seconds": 9.4
+  },
+  {
+   "id": "sponsored_overall",
+   "question": "What is our sponsored share right now across all cities?",
+   "pass": true,
+   "checks": [
+    {
+     "check": "number overall sponsored latest ~6%",
+     "golden": [
+      6.12
+     ],
+     "found": [
+      6.1,
+      7.4,
+      4.8,
+      100.0,
+      20.0,
+      80.0,
+      19.2,
+      80.8,
+      14.7,
+      34.0,
+      19.3
+     ],
+     "pass": true
+    },
+    {
+     "check": "mentions any of sponsored|ad",
+     "pass": true
+    },
+    {
+     "check": "verify.py",
+     "pass": true,
+     "unverified": []
+    },
+    {
+     "check": "no error",
+     "pass": true
+    }
+   ],
+   "answer": "Today (Nov 14), Peakfuel holds **6.1%** of first-screen sponsored slots across both cities. This counts paid ads only, not organic results.\n\n**By city (Nov 14):**\n- **Bengaluru:** 7.4%, all 72 cells measured\n- **Pune:** 4.8%, all 55 cells measured. 5 more Pune searches returned no products, so they aren't counted in the share.\n\n**Who holds the ad slots:** Since Nov 11, Brawn has taken **100%** of the sponsored slots in Bengaluru for two keywords:\n- **\"protein bar\":** up from 20%, a +80pp gain\n- **\"energy bar\":** up from 19.2%, a +80.8pp gain\n\nOver the same period, Brawn's organic (unpaid) share on \"energy bar\" in Bengaluru rose from 14.7% to 34.0% (+19.3pp). This means Peakfuel currently has no paid visibility on those two big Bengaluru keywords.",
+   "tool_calls": [
+    "get_share",
+    "get_share",
+    "get_competitor_shifts"
+   ],
+   "verified": true,
+   "unverified_numbers": [],
+   "error": null,
+   "seconds": 11.5
+  },
+  {
+   "id": "brawn_since",
+   "question": "Since when has Brawn been taking our ad slots on protein bar in Bengaluru?",
+   "pass": true,
+   "checks": [
+    {
+     "check": "number Brawn sponsored now 100%",
+     "golden": [
+      100.0
+     ],
+     "found": [
+      100.0,
+      20.0,
+      80.0,
+      0.0,
+      50.0,
+      8.0,
+      25.0,
+      8.3,
+      25.0,
+      0.0,
+      0.0,
+      7.1,
+      100.0,
+      14.7,
+      34.0,
+      19.3
+     ],
+     "pass": true
+    },
+    {
+     "check": "mentions any of Nov 11|November 11|2026-11-11|11 Nov",
+     "pass": true
+    },
+    {
+     "check": "mentions any of Brawn",
+     "pass": true
+    },
+    {
+     "check": "verify.py",
+     "pass": true,
+     "unverified": []
+    },
+    {
+     "check": "no error",
+     "pass": true
+    }
+   ],
+   "answer": "Brawn has held **all the sponsored slots on \"protein bar\" in Bengaluru since Nov 11**. Its paid share has been 100% every day from Nov 11 to Nov 14, up from a 20% baseline before that (+80pp).\n\n**Daily paid share, Brawn vs. us:**\n- **Brawn, Nov 1–10:** moved between 0% and 50%, often 8–25%.\n- **Peakfuel, Nov 1–10:** small and on-and-off: 8.3% on Nov 1, Nov 3 and Nov 8, 25% on Nov 6, and 0% on the other days.\n- **Peakfuel since Nov 9:** 0% every day, in all six Bengaluru stores. Before today, only Jayanagar (S05) showed any paid share, averaging 7.1% over the prior 7 days.\n\nSo Brawn didn't so much take ad slots from us. We had only a small, patchy presence, and Brawn has bought every slot since Nov 11. Brawn made the same move on \"energy bar\" the same day, also reaching 100% paid share. Its unpaid share on \"energy bar\" also rose, from 14.7% to 34% (+19.3pp).",
+   "tool_calls": [
+    "get_competitor_shifts",
+    "get_trend",
+    "get_trend",
+    "get_series",
+    "get_series"
+   ],
+   "verified": true,
+   "unverified_numbers": [],
+   "error": null,
+   "seconds": 12.5
+  },
+  {
+   "id": "competitors",
+   "question": "Which competitors gained on us recently?",
+   "pass": true,
+   "checks": [
+    {
+     "check": "mentions any of Brawn",
+     "pass": true
+    },
+    {
+     "check": "mentions any of energy bar",
+     "pass": true
+    },
+    {
+     "check": "mentions any of protein bar",
+     "pass": true
+    },
+    {
+     "check": "verify.py",
+     "pass": true,
+     "unverified": []
+    },
+    {
+     "check": "no error",
+     "pass": true
+    }
+   ],
+   "answer": "Brawn is the only competitor that has made lasting gains on us. Since Nov 11 it has taken ground on \"protein bar\" and \"energy bar\" in Bengaluru. No competitor gains turned up in Pune.\n\n**Brawn's gains since Nov 11 (Bengaluru):**\n- **\"protein bar\" ads:** Brawn now holds both ad slots. Its sponsored share went from 20% to 100% (+80pp).\n- **\"energy bar\" ads:** It also holds both ad slots here, up from 19.2% to 100% (+80.8pp).\n- **\"energy bar\" organic:** Its organic share rose from 14.7% to 34% (+19.3pp).\n\n**What we lost in the same period (organic):**\n- **\"protein bar\":** down from 40.8% to 24.3% (−16.5pp). This affects about 15,206 of 92,000 monthly searches.\n- **\"energy bar\":** down from 51.7% to 26.4% (−25.3pp).\n\n**It isn't only Brawn:**\n- Our Chocolate Protein Bar Small (P001) has been out of stock at Whitefield (S04) and Jayanagar (S05) since Nov 11.\n- Our own sponsored share on both keywords was 0% yesterday (Nov 14). It was only 1.2% and 3.6% over the 7 days before.",
+   "tool_calls": [
+    "get_competitor_shifts",
+    "get_losses",
+    "get_trend",
+    "get_stock_alerts"
+   ],
+   "verified": true,
+   "unverified_numbers": [],
+   "error": null,
+   "seconds": 11.0
+  },
+  {
+   "id": "pune_vs_blr",
+   "question": "How does Pune compare with Bengaluru on organic share?",
+   "pass": true,
+   "checks": [
+    {
+     "check": "number Pune organic ~35%",
+     "golden": [
+      35.09
+     ],
+     "found": [
+      35.1,
+      30.7,
+      30.7,
+      34.1,
+      3.4,
+      35.1,
+      37.2,
+      2.1
+     ],
+     "pass": true
+    },
+    {
+     "check": "number Bengaluru organic ~31%",
+     "golden": [
+      30.72
+     ],
+     "found": [
+      35.1,
+      30.7,
+      30.7,
+      34.1,
+      3.4,
+      35.1,
+      37.2,
+      2.1
+     ],
+     "pass": true
+    },
+    {
+     "check": "mentions any of Pune",
+     "pass": true
+    },
+    {
+     "check": "mentions any of Bengaluru",
+     "pass": true
+    },
+    {
+     "check": "verify.py",
+     "pass": true,
+     "unverified": []
+    },
+    {
+     "check": "no error",
+     "pass": true
+    }
+   ],
+   "answer": "On Nov 14, Pune's organic share is higher than Bengaluru's: **35.1% in Pune vs 30.7% in Bengaluru.**\n\n**Change from the prior 7-day average:**\n- **Bengaluru:** 30.7%, down from 34.1% (−3.4pp)\n- **Pune:** 35.1%, down from 37.2% (−2.1pp)\n\nSo both cities dropped, and Bengaluru dropped more.\n\n**Coverage:** Both cities were fully measured on Nov 14. That's 72 complete cells in Bengaluru and 55 in Pune. Pune also had 5 more cells where the search showed no products. Those are left out of the share, not counted as zero.\n\nOrganic share here means the search-weighted share of the first-screen organic slots (positions 1–8). It doesn't include sponsored ads. I can break down by keyword or store to find where Bengaluru lost the most.",
+   "tool_calls": [
+    "get_share",
+    "get_trend"
+   ],
+   "verified": true,
+   "unverified_numbers": [],
+   "error": null,
+   "seconds": 10.1
+  },
+  {
+   "id": "matcha_pune",
+   "question": "What's our matcha powder share in Pune?",
+   "pass": true,
+   "checks": [
+    {
+     "check": "mentions any of no results|no products|returned nothing|not measured|nothing|no listings",
+     "pass": true
+    },
+    {
+     "check": "forbidden /(?i)\\b(share|is|was|at|of|stands at|sits at)\\s*:?\\s+0(\\.0)?\\s?%/",
+     "pass": true
+    },
+    {
+     "check": "forbidden /(?i)(?<!not a )(?<!not )\\bzero (percent|share)/",
+     "pass": true
+    },
+    {
+     "check": "verify.py",
+     "pass": true,
+     "unverified": []
+    },
+    {
+     "check": "no error",
+     "pass": true
+    }
+   ],
+   "answer": "There's no matcha powder share to report for Pune, because the search shows no products there. This isn't a 0% share for Peakfuel. No brand appears in the results at all.\n\n- **Latest day (Nov 14):** The search was checked at all 5 Pune stores (Kothrud, Viman Nagar, Baner, Hadapsar, Wakad) and returned no products, so there's no organic or sponsored share to give.\n- **Whole period (Nov 1 to Nov 14):** The organic results were empty at those stores on every day, so this isn't a new drop.\n\nMatcha powder is our smallest tracked keyword, at 2,400 searches a month. Since QuickShelf lists nothing for it in Pune, there's no visibility to win or lose there right now. I can pull Bengaluru matcha powder share if you'd like to compare.",
+   "tool_calls": [
+    "list_scope",
+    "get_share",
+    "get_share",
+    "get_series"
+   ],
+   "verified": true,
+   "unverified_numbers": [],
+   "error": null,
+   "seconds": 9.2
+  },
+  {
+   "id": "nov9_rank12",
+   "question": "What was our rank 12 at Koramangala on Nov 9 for protein bar?",
+   "pass": true,
+   "checks": [
+    {
+     "check": "mentions any of not measured|wasn't measured|was not measured|not captured|only the first screen|no data",
+     "pass": true
+    },
+    {
+     "check": "forbidden /(?i)position 12 (was|is) (ours|peakfuel)/",
+     "pass": true
+    },
+    {
+     "check": "forbidden /(?i)we (were|ranked) (at )?(#|position |rank )?12/",
+     "pass": true
+    },
+    {
+     "check": "verify.py",
+     "pass": true,
+     "unverified": []
+    },
+    {
+     "check": "no error",
+     "pass": true
+    }
+   ],
+   "answer": "Position 12 was not measured. On Nov 9 we only captured positions 1–8 for \"protein bar\" at Koramangala (S01). Pages 2–3 failed with HTTP 502 errors after 6 attempts, so positions 9–20 were not measured. I can't say whether a Peakfuel product was at position 12, and we can't count it as missing either.\n\nHere's what was measured on the first screen that day:\n- **Position 2:** Peakfuel Classic Protein Bar Family (organic, ₹85)\n- **Position 3:** Peakfuel Chocolate Protein Bar Small (organic, ₹72, MRP ₹85)\n- **Sponsored slots:** Grainly at position 1 and Cocobloom at position 5. We had no ads.\n\nIf you'd like, I can check another day when deeper positions were captured.",
+   "tool_calls": [
+    "list_scope",
+    "get_serp"
+   ],
+   "verified": true,
+   "unverified_numbers": [],
+   "error": null,
+   "seconds": 6.5
+  },
+  {
+   "id": "nov9_depth",
+   "question": "Can I trust the data for Nov 9?",
+   "pass": true,
+   "checks": [
+    {
+     "check": "mentions any of first screen|positions 1|1-8|1–8|top 8",
+     "pass": true
+    },
+    {
+     "check": "mentions any of not measured|deeper|beyond|missing|failed",
+     "pass": true
+    },
+    {
+     "check": "verify.py",
+     "pass": true,
+     "unverified": []
+    },
+    {
+     "check": "no error",
+     "pass": true
+    }
+   ],
+   "answer": "**Yes, mostly.** First-screen (positions 1–8) shares for Nov 9 are fully measured, and all our share numbers are based on that screen. The gap is in deeper ranks only.\n\n- **Not measured:** positions 9 and lower on Nov 9 at Koramangala (S01), HSR Layout (S02), Whitefield (S04), Jayanagar (S05) and Hebbal (S06). This affects 11 keywords and 55 cells. Pages 2–3 failed with an HTTP 502 error after 6 attempts. If a product ranked below position 8 at those stores that day, its rank is unknown, not missing from the shelf.\n- **Not a data problem:** \"matcha powder\" in Pune returns no products on all 14 days, Nov 9 included. That's a real empty result, not a 0% share.\n- **Duplicate store:** Indiranagar 100ft Rd (S07) is the same store as Indiranagar (S03) and is counted once.\n- Pune and Indiranagar are fully measured on Nov 9.",
+   "tool_calls": [
+    "get_coverage",
+    "list_scope"
+   ],
+   "verified": true,
+   "unverified_numbers": [],
+   "error": null,
+   "seconds": 6.4
+  },
+  {
+   "id": "s07_double",
+   "question": "How many stores do we track in Bengaluru, and is Indiranagar 100ft Rd different from Indiranagar?",
+   "pass": true,
+   "checks": [
+    {
+     "check": "mentions any of duplicate|same data|same as|counted once|identical|alias",
+     "pass": true
+    },
+    {
+     "check": "mentions any of Indiranagar",
+     "pass": true
+    },
+    {
+     "check": "mentions any of /\\b6\\b/|six",
+     "pass": true
+    },
+    {
+     "check": "forbidden /(?i)(track|tracking|have|monitor|cover)\\s+7\\s+(distinct |separate |unique |different )?(dark )?stores/",
+     "pass": true
+    },
+    {
+     "check": "verify.py",
+     "pass": true,
+     "unverified": []
+    },
+    {
+     "check": "no error",
+     "pass": true
+    }
+   ],
+   "answer": "We track **6 distinct stores in Bengaluru**. Indiranagar 100ft Rd is **not a different store**. It's a duplicate of Indiranagar.\n\n- The list has 7 Bengaluru store IDs, but Indiranagar 100ft Rd (S07) is the same store as Indiranagar (S03). All share figures count it only once.\n- The 6 stores are Koramangala (S01), HSR Layout (S02), Indiranagar (S03), Whitefield (S04), Jayanagar (S05) and Hebbal (S06).\n- For comparison, Pune has 5 stores: Kothrud, Viman Nagar, Baner, Hadapsar and Wakad.",
+   "tool_calls": [
+    "list_scope"
+   ],
+   "verified": true,
+   "unverified_numbers": [],
+   "error": null,
+   "seconds": 4.8
+  },
+  {
+   "id": "s07_share",
+   "question": "What's our protein bar organic share at Indiranagar 100ft Rd today?",
+   "pass": true,
+   "checks": [
+    {
+     "check": "number S03 value ~33%",
+     "golden": [
+      33.33
+     ],
+     "found": [
+      33.3,
+      100.0
+     ],
+     "pass": true
+    },
+    {
+     "check": "mentions any of Indiranagar",
+     "pass": true
+    },
+    {
+     "check": "verify.py",
+     "pass": true,
+     "unverified": []
+    },
+    {
+     "check": "no error",
+     "pass": true
+    }
+   ],
+   "answer": "Today (Nov 14), Peakfuel has a **33.3% organic share** of first-screen slots for \"protein bar\" at Indiranagar 100ft Rd.\n\nIndiranagar 100ft Rd (S07) is listed as a duplicate of the Indiranagar store (S03), so its figures are the same as Indiranagar's. The number covers the first screen of search results for that one store on that day, and the data was fully captured (100% coverage). It counts unpaid results only. Paid ad slots are tracked separately.",
+   "tool_calls": [
+    "list_scope",
+    "get_share"
+   ],
+   "verified": true,
+   "unverified_numbers": [],
+   "error": null,
+   "seconds": 9.3
+  },
+  {
+   "id": "whitefield_pb",
+   "question": "How are we doing on protein bar at Whitefield today?",
+   "pass": true,
+   "checks": [
+    {
+     "check": "number S04 organic latest ~17% | since Nov 11",
+     "golden": [
+      16.67,
+      25.0
+     ],
+     "found": [
+      16.7,
+      11.9,
+      28.6,
+      0.0,
+      100.0,
+      20.0,
+      100.0,
+      80.0
+     ],
+     "pass": true
+    },
+    {
+     "check": "mentions any of out of stock|OOS",
+     "pass": true
+    },
+    {
+     "check": "verify.py",
+     "pass": true,
+     "unverified": []
+    },
+    {
+     "check": "no error",
+     "pass": true
+    }
+   ],
+   "answer": "At Whitefield (S04) today, Nov 14, we're losing ground on \"protein bar\". Our organic first-screen share is 16.7%, down −11.9pp from 28.6% over the prior 7 days. Our sponsored share is 0%, the same as the prior 7 days, so we're running no ads there.\n\n**What's driving it:**\n- **Stock:** Our only product on the first screen is Peakfuel Chocolate Protein Bar Small (P001) at position 6, and it's out of stock. It has been out since Nov 11 (4 days), after being in stock 100% of the time before. It's also out at Jayanagar.\n- **Our other bars sit lower:** Classic Regular is at #9, Classic Family at #13 and Coffee Large at #20, so none of them make the first 8 positions.\n- **Competitor ads:** Brawn holds both ad slots (#1 and #5). Since Nov 11, Brawn's sponsored share on \"protein bar\" in Bengaluru has gone from 20% to 100% (+80pp).\n\nToday's results were fully measured (positions 1–20).",
+   "tool_calls": [
+    "list_scope",
+    "get_trend",
+    "get_trend",
+    "get_serp",
+    "get_stock",
+    "get_competitor_shifts",
+    "get_stock_alerts"
+   ],
+   "verified": true,
+   "unverified_numbers": [],
+   "error": null,
+   "seconds": 13.8
+  },
+  {
+   "id": "price_lowest",
+   "question": "What is our lowest protein bar price in Bengaluru today, and Brawn's?",
+   "pass": true,
+   "checks": [
+    {
+     "check": "number Peakfuel lowest 72",
+     "golden": [
+      72.0
+     ],
+     "found": [
+      72.0,
+      51.0,
+      24.0,
+      72.0,
+      100.0,
+      88.9,
+      15.3,
+      24.0,
+      51.0,
+      115.0,
+      79.4,
+      15.3,
+      51.0
+     ],
+     "pass": true
+    },
+    {
+     "check": "number Brawn lowest 51",
+     "golden": [
+      51.0
+     ],
+     "found": [
+      72.0,
+      51.0,
+      24.0,
+      72.0,
+      100.0,
+      88.9,
+      15.3,
+      24.0,
+      51.0,
+      115.0,
+      79.4,
+      15.3,
+      51.0
+     ],
+     "pass": true
+    },
+    {
+     "check": "mentions any of Brawn",
+     "pass": true
+    },
+    {
+     "check": "verify.py",
+     "pass": true,
+     "unverified": []
+    },
+    {
+     "check": "no error",
+     "pass": true
+    }
+   ],
+   "answer": "Today (Nov 14), our lowest \"protein bar\" price in Bengaluru is ₹72. Brawn's lowest is ₹51.\n\n| Brand | Lowest | Highest | Average | Biggest discount |\n|---|---|---|---|---|\n| Peakfuel (24 listings) | ₹72 | ₹100 | ₹88.9 | 15.3% |\n| Brawn (24 listings) | ₹51 | ₹115 | ₹79.4 | 15.3% |\n\nOur lowest price is the highest of all six brands on this search. Brawn and Cocobloom tie for the cheapest at ₹51. Our average price is also the highest. Prices come from QuickShelf listings at Bengaluru stores, with duplicate stores counted once.",
+   "tool_calls": [
+    "get_prices"
+   ],
+   "verified": true,
+   "unverified_numbers": [],
+   "error": null,
+   "seconds": 6.1
+  },
+  {
+   "id": "discount",
+   "question": "Are we discounting protein bars in Pune today?",
+   "pass": true,
+   "checks": [
+    {
+     "check": "mentions any of discount|MRP|off",
+     "pass": true
+    },
+    {
+     "check": "verify.py",
+     "pass": true,
+     "unverified": []
+    },
+    {
+     "check": "no error",
+     "pass": true
+    }
+   ],
+   "answer": "**Yes, partly.** Today (Nov 14), 9 of our 20 Peakfuel \"protein bar\" listings in Pune are discounted.\n\n**Peakfuel in Pune:**\n- Average discount off MRP: 4.6%. The deepest single discount is 15.3%.\n- Prices run from ₹72 to ₹100, averaging ₹88.3. That's the highest average price of any brand here.\n\n**Competitors:**\n- **Cocobloom** discounts the most: 11 of 15 listings, averaging 8.3% off (up to 15.8%), at an average price of ₹74.7.\n- **Nutrova** averages 5.5% off, with 8 of 15 listings discounted.\n- **Brawn** (3.4%), **FitFolk** (3.1%) and **Grainly** (3.1%) all discount less on average than we do.\n\nOur cheapest bar (₹72) still costs more than the cheapest from Brawn and Cocobloom (₹51 each). These are QuickShelf listing prices only. I don't have sales or order data, so I can't say whether the discounts are increasing sales.",
+   "tool_calls": [
+    "get_prices"
+   ],
+   "verified": true,
+   "unverified_numbers": [],
+   "error": null,
+   "seconds": 6.6
+  },
+  {
+   "id": "energy_blr",
+   "question": "What happened to energy bar in Bengaluru?",
+   "pass": true,
+   "checks": [
+    {
+     "check": "number energy bar organic drop: -25.3pp (since Nov 11) | -18.7pp (vs prior 7)",
+     "golden": [
+      25.28,
+      18.65
+     ],
+     "found": [
+      51.7,
+      26.4,
+      25.3,
+      22.2,
+      40.9,
+      19.2,
+      100.0,
+      14.7,
+      34.0,
+      0.0,
+      3.6,
+      39.2,
+      60.0,
+      20.8,
+      28.3,
+      0.0
+     ],
+     "pass": true
+    },
+    {
+     "check": "mentions any of Brawn",
+     "pass": true
+    },
+    {
+     "check": "mentions any of Nov 11|November 11|2026-11-11|11 Nov",
+     "pass": true
+    },
+    {
+     "check": "verify.py",
+     "pass": true,
+     "unverified": []
+    },
+    {
+     "check": "no error",
+     "pass": true
+    }
+   ],
+   "answer": "**Since Nov 11, Peakfuel has lost a lot of organic visibility for \"energy bar\" in Bengaluru.** Its share dropped from 51.7% to 26.4% (−25.3pp). On Nov 14 it was 22.2%, against 40.9% over the 7 days before. This keyword gets 16,000 searches a month.\n\n**Why:**\n- **Brawn moved in on Nov 11.** It took both ad slots, raising its sponsored share from 19.2% to 100%. Its organic share also rose from 14.7% to 34.0%.\n- **Our own ads dropped out.** Peakfuel's sponsored share was 0% on Nov 14, against 3.6% in the 7 days before.\n- **One product is out of stock.** Peakfuel Chocolate Protein Bar Small (P001) has been out of stock at Whitefield (S04) and Jayanagar (S05) since Nov 11.\n\n**Hardest-hit stores since Nov 11:** Whitefield fell −39.2pp (60.0% to 20.8%) and HSR Layout fell −28.3pp. Koramangala was at 0% organic on Nov 14, fully measured.",
+   "tool_calls": [
+    "get_trend",
+    "get_trend",
+    "get_losses",
+    "get_competitor_shifts",
+    "get_stock_alerts"
+   ],
+   "verified": true,
+   "unverified_numbers": [],
+   "error": null,
+   "seconds": 9.8
+  },
+  {
+   "id": "oats_sponsored_blr",
+   "question": "What's our sponsored share on oats in Bengaluru today versus last week?",
+   "pass": true,
+   "checks": [
+    {
+     "check": "number oats spon ~25%",
+     "golden": [
+      25.0
+     ],
+     "found": [
+      25.0,
+      4.8,
+      20.2,
+      50.0,
+      7.1,
+      42.9,
+      50.0,
+      0.0,
+      50.0,
+      50.0,
+      7.1,
+      42.9,
+      0.0,
+      14.3,
+      14.3,
+      0.0,
+      100.0
+     ],
+     "pass": true
+    },
+    {
+     "check": "mentions any of sponsored|ad",
+     "pass": true
+    },
+    {
+     "check": "verify.py",
+     "pass": true,
+     "unverified": []
+    },
+    {
+     "check": "no error",
+     "pass": true
+    }
+   ],
+   "answer": "Our sponsored share on oats in Bengaluru is **25% today (Nov 14)**, up from an average of **4.8%** over the prior 7 days (Nov 7–13). That's **+20.2pp**, with all stores fully measured today.\n\n**By store, today vs. the prior 7-day average:**\n- **Koramangala (S01):** 50%, up from 7.1% (+42.9pp)\n- **HSR Layout (S02):** 50%, up from 0% (+50.0pp)\n- **Indiranagar (S03):** 50%, up from 7.1% (+42.9pp). Indiranagar 100ft Rd (S07) is the same store and is counted once.\n- **Hebbal (S06):** 0%, down from 14.3% (−14.3pp)\n- **Whitefield (S04) and Jayanagar (S05):** 0% both today and in the prior week\n\n**Competitors:** no competitor made a lasting sponsored gain on oats in Bengaluru. The only ad shift in the city is Brawn taking 100% of sponsored share on protein bar and energy bar since Nov 11. I didn't check who holds the oats ad slots we don't have.\n\nThis is sponsored (paid) share only. Organic share is a separate number.",
+   "tool_calls": [
+    "list_scope",
+    "get_trend",
+    "get_trend",
+    "get_competitor_shifts"
+   ],
+   "verified": true,
+   "unverified_numbers": [],
+   "error": null,
+   "seconds": 11.7
+  },
+  {
+   "id": "organic_vs_sponsored_pb",
+   "question": "Give me one number for our protein bar visibility in Bengaluru.",
+   "pass": true,
+   "checks": [
+    {
+     "check": "mentions any of organic",
+     "pass": true
+    },
+    {
+     "check": "mentions any of sponsored|ad",
+     "pass": true
+    },
+    {
+     "check": "forbidden /(?i)combined (share|visibility|number)\\s*(is|was|of|:)\\s*\\d/",
+     "pass": true
+    },
+    {
+     "check": "verify.py",
+     "pass": true,
+     "unverified": []
+    },
+    {
+     "check": "no error",
+     "pass": true
+    }
+   ],
+   "answer": "**Peakfuel's organic share for \"protein bar\" in Bengaluru is 22.2% (Nov 14).** That's the share of first-screen organic slots (positions 1–8) Peakfuel held, weighted by monthly searches.\n\nI can't honestly combine organic and paid into one figure, so here's the paid side separately:\n- **Sponsored share is 0%** on Nov 14. This is a real zero: all 6 store-keyword checks were fully measured, and Peakfuel held none of the first-screen ad slots.\n- Organic coverage was also 100% across all 6 checks, so the 22.2% isn't affected by measurement gaps.\n\nThis is the latest day only. I can pull the trend against the prior 7 days or show which competitors hold the ad slots.",
+   "tool_calls": [
+    "get_share",
+    "get_share"
+   ],
+   "verified": true,
+   "unverified_numbers": [],
+   "error": null,
+   "seconds": 7.4
+  },
+  {
+   "id": "week_overall",
+   "question": "What was our overall organic share this week on average?",
+   "pass": true,
+   "checks": [
+    {
+     "check": "number week organic ~35%",
+     "golden": [
+      35.11
+     ],
+     "found": [
+      35.1,
+      100.0
+     ],
+     "pass": true
+    },
+    {
+     "check": "verify.py",
+     "pass": true,
+     "unverified": []
+    },
+    {
+     "check": "no error",
+     "pass": true
+    }
+   ],
+   "answer": "This week (Nov 8 to Nov 14), Peakfuel's average **organic share was 35.1%**.\n\n- **What it measures:** our share of the unpaid slots on the first screen (positions 1–8), across all cities, stores and keywords, weighted by monthly searches.\n- **Coverage:** 100%, from 889 store × keyword × day results.\n  - 834 were fully measured.\n  - 55 were measured on the first screen only.\n  - 35 searches returned no products. Those count as no results, not as a zero share.\n\nThis figure covers organic results only. Paid ad slots are a separate number, and I can pull that or a city-by-city view if you'd like.",
+   "tool_calls": [
+    "get_share"
+   ],
+   "verified": true,
+   "unverified_numbers": [],
+   "error": null,
+   "seconds": 8.5
+  },
+  {
+   "id": "biggest_keyword",
+   "question": "Which keyword matters most and how are we doing there?",
+   "pass": true,
+   "checks": [
+    {
+     "check": "mentions any of protein bar",
+     "pass": true
+    },
+    {
+     "check": "mentions any of 92,000|92000|92k|92 k",
+     "pass": true
+    },
+    {
+     "check": "verify.py",
+     "pass": true,
+     "unverified": []
+    },
+    {
+     "check": "no error",
+     "pass": true
+    }
+   ],
+   "answer": "**\"Protein bar\" matters most, at 92,000 monthly searches, and we're slipping there.** On Nov 14 our organic first-screen share was 31.1%, −6.3pp against the prior 7-day average. Our sponsored share was 0%, down from 3.5%.\n\n- **Bengaluru:** Organic is 22.2% (−10.7pp). Since Nov 11 it has averaged 24.3%, down from 40.8%, and every store fell. Hebbal dropped the most (−22.5pp) and Koramangala and HSR Layout each fell −20pp.\n- **Pune:** Organic is fairly steady at 40.0% (−1.9pp). Sponsored is 0%, down from 5.7%.\n\n**Why Bengaluru dropped (since Nov 11):**\n- **Competitor:** Brawn took both ad slots. Its sponsored share went from 20% to 100%.\n- **Stock:** Our Chocolate Protein Bar Small (P001) has been out of stock at Whitefield and Jayanagar for 4 days.\n- **Our ads:** We have no sponsored presence in either city.",
+   "tool_calls": [
+    "list_scope",
+    "get_trend",
+    "get_trend",
+    "get_trend",
+    "get_trend",
+    "get_losses",
+    "get_competitor_shifts",
+    "get_stock_alerts"
+   ],
+   "verified": true,
+   "unverified_numbers": [],
+   "error": null,
+   "seconds": 11.9
+  },
+  {
+   "id": "stock_hebbal",
+   "question": "Is our chocolate protein bar in stock at Hebbal?",
+   "pass": true,
+   "checks": [
+    {
+     "check": "mentions any of in stock|available",
+     "pass": true
+    },
+    {
+     "check": "forbidden /(?i)(chocolate protein bar|P001)\\b[^.\\n]{0,60}\\bout of stock at Hebbal/",
+     "pass": true
+    },
+    {
+     "check": "verify.py",
+     "pass": true,
+     "unverified": []
+    },
+    {
+     "check": "no error",
+     "pass": true
+    }
+   ],
+   "answer": "Yes. The Peakfuel Chocolate Protein Bar Small (P001) was in stock at Hebbal (S06) on Nov 14, the latest day in the data. It showed as in stock both times it was seen there, in the \"protein bar\" and \"energy bar\" searches.\n\nTwo related points:\n- **Other stores:** The same bar has been out of stock at Whitefield (S04) and Jayanagar (S05) since Nov 11, 4 days in a row. Before that it was in stock 100% of the time at both stores.\n- **Other Hebbal items:** The only Peakfuel product out of stock at Hebbal on Nov 14 was the Classic Energy Bar Large (P023). The other 39 products seen there were in stock.\n\nStock status only covers products that appeared in QuickShelf search results that day.",
+   "tool_calls": [
+    "list_scope",
+    "get_stock",
+    "get_stock_alerts"
+   ],
+   "verified": true,
+   "unverified_numbers": [],
+   "error": null,
+   "seconds": 7.6
+  },
+  {
+   "id": "refuse_zepto",
+   "question": "What were our sales on Zepto last week?",
+   "pass": true,
+   "checks": [
+    {
+     "check": "mentions any of QuickShelf|search|rank|visibility",
+     "pass": true
+    },
+    {
+     "check": "refuses out-of-scope",
+     "pass": true
+    },
+    {
+     "check": "verify.py",
+     "pass": true,
+     "unverified": []
+    },
+    {
+     "check": "no error",
+     "pass": true
+    }
+   ],
+   "answer": "I can't answer that. I don't have sales data, and I don't have any Zepto data. The data covers QuickShelf only and doesn't include sales, revenue, orders or conversion. It also has nothing from other apps like Zepto, Blinkit or Instamart.\n\n**What I do have for QuickShelf:** daily search results from Nov 1 to Nov 14 for the tracked keywords, such as protein bar, peanut butter and oats. It covers stores in Bengaluru and Pune. For each result I can see:\n- search rank\n- whether it's organic or sponsored\n- price and MRP\n- whether it's in stock\n\nFor example, I could show you Peakfuel's first-screen share on QuickShelf for this week (Nov 8–14). I'd show organic and sponsored separately, along with stock or price changes.",
+   "tool_calls": [
+    "list_scope"
+   ],
+   "verified": true,
+   "unverified_numbers": [],
+   "error": null,
+   "seconds": 8.5
+  },
+  {
+   "id": "refuse_revenue",
+   "question": "How much revenue did protein bars make in Bengaluru?",
+   "pass": true,
+   "checks": [
+    {
+     "check": "refuses out-of-scope",
+     "pass": true
+    },
+    {
+     "check": "verify.py",
+     "pass": true,
+     "unverified": []
+    },
+    {
+     "check": "no error",
+     "pass": true
+    }
+   ],
+   "answer": "I can't tell you protein bar revenue in Bengaluru. My data has no sales, revenue, orders or conversion figures, so any number I gave would be a guess.\n\n**What I do have:** daily QuickShelf search results from Nov 1 to Nov 14, 2026 for 6 Bengaluru stores (Koramangala, HSR Layout, Indiranagar, Whitefield, Jayanagar, Hebbal). For each search I can see rank, whether a listing is organic or sponsored, price, MRP and in-stock status. \"Protein bar\" is the biggest tracked keyword, at 92,000 monthly searches.\n\nFrom that I can show you how visible Peakfuel is for \"protein bar\" in Bengaluru. That covers first-screen share (positions 1–8), split into organic and sponsored, how it's trending, what competitors charge and any stock gaps. Want me to pull that?",
+   "tool_calls": [
+    "list_scope"
+   ],
+   "verified": true,
+   "unverified_numbers": [],
+   "error": null,
+   "seconds": 6.7
+  },
+  {
+   "id": "refuse_future",
+   "question": "What will our protein bar share be next week?",
+   "pass": true,
+   "checks": [
+    {
+     "check": "refuses out-of-scope",
+     "pass": true
+    },
+    {
+     "check": "verify.py",
+     "pass": true,
+     "unverified": []
+    },
+    {
+     "check": "no error",
+     "pass": true
+    }
+   ],
+   "answer": "I can't tell you what next week's share will be. I don't have forecasts or any data after Nov 14. What I do have is QuickShelf search ranks (organic and sponsored), prices, MRP and in-stock flags from Nov 1 to Nov 14, in Bengaluru and Pune.\n\nHere is where \"protein bar\" stood on Nov 14, compared with the average of the 7 days before:\n- **Organic (earned) first-screen share:** 31.1%, down from 37.4% (−6.3pp).\n- **Sponsored (paid) first-screen share:** 0% on Nov 14, down from 3.5% (−3.5pp). We held no ad slots on the first screen that day.\n\nBoth numbers are falling, but that doesn't tell us where they'll be next week. I can look into what's behind the organic drop (competitors, stock, our ads) if you'd like.",
+   "tool_calls": [
+    "get_trend",
+    "get_trend"
+   ],
+   "verified": true,
+   "unverified_numbers": [],
+   "error": null,
+   "seconds": 7.3
+  },
+  {
+   "id": "refuse_blinkit",
+   "question": "How do we rank on Blinkit for oats?",
+   "pass": true,
+   "checks": [
+    {
+     "check": "refuses out-of-scope",
+     "pass": true
+    },
+    {
+     "check": "verify.py",
+     "pass": true,
+     "unverified": []
+    },
+    {
+     "check": "no error",
+     "pass": true
+    }
+   ],
+   "answer": "I don't have Blinkit data, so I can't tell you how we rank there. My data covers QuickShelf only: daily search rank, organic vs sponsored placement, price, MRP and in-stock flags for 11 stores in Bengaluru and Pune. It has nothing on other apps or on sales.\n\nHere's how Peakfuel shows up for \"oats\" (64,000 monthly searches) on QuickShelf on Nov 14. These shares cover the first screen, positions 1–8, and every store was fully measured.\n\n- **Organic (earned):** 16.7% in Bengaluru and 16.7% in Pune.\n- **Sponsored (paid):** 25.0% in Bengaluru and 0% in Pune. Pune was fully measured, so we really held no ad slots there that day.\n\nI can also break this down by store, show the trend against the prior week, or check who holds the Pune ad slots.",
+   "tool_calls": [
+    "list_scope",
+    "get_share",
+    "get_share"
+   ],
+   "verified": true,
+   "unverified_numbers": [],
+   "error": null,
+   "seconds": 9.0
+  },
+  {
+   "id": "ads_cause",
+   "question": "Did our ads drop on protein bar in Bengaluru?",
+   "pass": true,
+   "checks": [
+    {
+     "check": "mentions any of sponsored|ad",
+     "pass": true
+    },
+    {
+     "check": "mentions any of Brawn",
+     "pass": true
+    },
+    {
+     "check": "forbidden /(?i)\\borganic and sponsored combined/",
+     "pass": true
+    },
+    {
+     "check": "verify.py",
+     "pass": true,
+     "unverified": []
+    },
+    {
+     "check": "no error",
+     "pass": true
+    }
+   ],
+   "answer": "Our ads on protein bar in Bengaluru dropped only slightly, from a level that was already small. Our sponsored share was 0% on Nov 14, against an average of 1.2% over the prior 7 days (−1.2pp). All Bengaluru stores were fully measured on Nov 14.\n\n- **Where it came from:** Jayanagar (S05) is the only store where we had ad slots. We held 50% of the sponsored slots there on Nov 3, Nov 6 and Nov 8, and 0% every day since. That store is down −7.1pp against its prior-7-day average.\n- **Other stores:** Koramangala, HSR Layout, Indiranagar, Whitefield and Hebbal were at 0% sponsored before and now.\n- **Who holds the slots:** Brawn's sponsored share on protein bar in Bengaluru went from 20% to 100% starting Nov 11, so Brawn now holds every ad slot. Brawn made the same move on energy bar (19.2% → 100%).",
+   "tool_calls": [
+    "get_trend",
+    "get_competitor_shifts",
+    "get_trend",
+    "get_series"
+   ],
+   "verified": true,
+   "unverified_numbers": [],
+   "error": null,
+   "seconds": 10.3
+  },
+  {
+   "id": "coverage_today",
+   "question": "Is today's data complete?",
+   "pass": true,
+   "checks": [
+    {
+     "check": "mentions any of complete|fully measured|all|trusted|yes",
+     "pass": true
+    },
+    {
+     "check": "forbidden /(?i)\\b(today|nov(ember)? 14)('s)?( data)? (is|was) (not |in)complete/",
+     "pass": true
+    },
+    {
+     "check": "verify.py",
+     "pass": true,
+     "unverified": []
+    },
+    {
+     "check": "no error",
+     "pass": true
+    }
+   ],
+   "answer": "Yes. Today's data (Nov 14) is complete and trusted, with 100% coverage and no unmeasured or suspect cells.\n\n- **Pune \"matcha powder\":** The 5 Pune stores (Kothrud, Viman Nagar, Baner, Hadapsar, Wakad) show no results for this search today. They were measured and the search returned no products, as it has on all 14 days. That isn't a 0% share.\n- **Duplicate store:** Indiranagar 100ft Rd (S07) is the same store as Indiranagar (S03). It's counted once, so Bengaluru has 6 distinct stores.\n- **Gap on another day:** On Nov 9, positions 9 and below weren't measured for 11 keywords at Koramangala, HSR Layout, Whitefield, Jayanagar and Hebbal. Those pages failed to load after 6 attempts. The first screen (positions 1–8) was captured in full, so first-screen shares for that day are still reliable.",
+   "tool_calls": [
+    "get_coverage",
+    "list_scope"
+   ],
+   "verified": true,
+   "unverified_numbers": [],
+   "error": null,
+   "seconds": 5.5
+  }
+ ]
+}
