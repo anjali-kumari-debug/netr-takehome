@@ -237,10 +237,33 @@ class ClaudeCliProvider:
         return {"text": None, "tool_calls": calls, "stop": "tool_use", "raw": None, "model": self.last_model}
 
 
+class BedrockProvider(AnthropicProvider):
+    """Claude on Amazon Bedrock via the SDK's Mantle (Messages-API) client.
+
+    Auth is the standard AWS credential chain (env vars, ~/.aws, SSO, instance role) - no key is read here.
+    Model ids carry the `anthropic.` prefix. Server-side refusal fallbacks are a first-party beta, so they are off."""
+    name = "bedrock"
+
+    def __init__(self, client: Any = None, model: str | None = None, region: str | None = None, **kw):
+        region = region or os.environ.get("AWS_REGION") or os.environ.get("AWS_DEFAULT_REGION") or "us-east-1"
+        model = model or os.environ.get("NETR_BEDROCK_MODEL") or "us.anthropic.claude-opus-5-5"
+        if client is None:
+            # Cross-region inference-profile ids ("us.", "global.", ...) are served by the InvokeModel API;
+            # plain "anthropic.*" ids by the Messages-API (Mantle) endpoint. Which ids an account can call varies.
+            from anthropic import AnthropicBedrock, AnthropicBedrockMantle
+            if model.split(".", 1)[0] in ("us", "eu", "apac", "global", "jp", "au"):
+                client = AnthropicBedrock(aws_region=region)
+            else:
+                client = AnthropicBedrockMantle(aws_region=region)
+        super().__init__(client=client, model=model, fallbacks="off", **kw)
+
+
 def get_provider(name: str | None = None):
     name = (name or os.environ.get("LLM_PROVIDER") or "anthropic").lower()
     if name == "anthropic":
         return AnthropicProvider()
+    if name in ("bedrock", "aws-bedrock"):
+        return BedrockProvider()
     if name in ("claude-cli", "claude_cli", "cli"):
         return ClaudeCliProvider()
-    raise LLMConfigError(f"unknown LLM_PROVIDER {name!r}; use 'anthropic' or 'claude-cli'")
+    raise LLMConfigError(f"unknown LLM_PROVIDER {name!r}; use 'anthropic', 'bedrock' or 'claude-cli'")

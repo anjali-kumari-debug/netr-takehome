@@ -212,3 +212,16 @@ def test_anthropic_degrades_to_plain_request_on_400():
     assert len(calls) == 2 and "output_config" not in calls[1] and "strict" not in calls[1]["tools"][0]
     p.complete("sys", [{"role": "user", "content": "hi"}], [])
     assert len(calls) == 3  # stays plain after the first 400
+
+
+def test_bedrock_provider_picks_client_by_model_id(monkeypatch):
+    pytest.importorskip("botocore")
+    from anthropic import AnthropicBedrock, AnthropicBedrockMantle
+    from netr.ask.llm import BedrockProvider, get_provider
+    monkeypatch.setenv("AWS_ACCESS_KEY_ID", "test")
+    monkeypatch.setenv("AWS_SECRET_ACCESS_KEY", "test")
+    assert isinstance(BedrockProvider(model="us.anthropic.claude-opus-5-5").client, AnthropicBedrock)
+    assert isinstance(BedrockProvider(model="anthropic.claude-sonnet-5").client, AnthropicBedrockMantle)
+    monkeypatch.setenv("LLM_PROVIDER", "bedrock")
+    p = get_provider()
+    assert p.name == "bedrock" and p.fallbacks == "off" and p.model == "us.anthropic.claude-opus-5-5"
