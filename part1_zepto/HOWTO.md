@@ -24,7 +24,6 @@
 ## How I checked it
 - `validate_csv.py`: exact columns, all 30 locality x keyword searches present, positions 1..30 with no gaps, yes/no flags, numeric prices, ISO timestamps. Result: OK.
 - The first rows for "paneer" and "muesli" match what the app showed on screen (names and prices) at the time of capture.
-- Koramangala was captured twice, about 10 minutes apart; the result counts and top results were stable.
 
 ## What Amul's data shows
 Amul appears in 80 of 900 rows, on 6 of 10 keywords (cold coffee, dark chocolate, greek yogurt, ice cream, paneer, peanut butter). It holds 42 first-screen (top 8) slots, and 26 of those are sponsored. More than half of its first-screen presence is paid.

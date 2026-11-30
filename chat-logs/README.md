@@ -12,4 +12,4 @@ Claude Code transcripts for this take-home: the main session, plus each parallel
 | `subagent-agent-a7143802…` | Agent E: test harness and chaos/kill-restart |
 | `subagent-agent-a66c8ada…` | Audit pass over the full diff |
 
-**Redactions** (exported copies only): email → `<email>`, home path → `~`, OS username → `user`, AWS account id and IAM user name → placeholders. Nothing else was changed. Re-export with `python chat-logs/export.py`.
+**Redactions** (exported copies only): email → `<email>`, home path → `~`, OS username → `user`, AWS account id, IAM user name and a second GitHub account name → placeholders. Nothing else was changed. Re-export with `python chat-logs/export.py`.
