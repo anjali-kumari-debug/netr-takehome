@@ -6,7 +6,7 @@
 
 ---
 
-## Demo (60 seconds)
+## Demo (55 seconds)
 
 [![Peakfuel morning brief demo: headline, losses with causes, trust panel and the ask-box answering from the data](docs/demo.gif)](docs/demo.mp4)
 
